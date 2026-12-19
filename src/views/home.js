@@ -12,6 +12,7 @@ export function renderHome(container, { part = 'all', showPartPrompt = false } =
       <div class="home-hero__backdrop" role="img" aria-label="Dunas de Arrakis bajo un sol inmenso"></div>
       <div class="home-hero__grain" aria-hidden="true"></div>
       <div class="home-hero__content page-shell">
+        <p class="home-hero__tagline" data-hero-item>Idurre, bi pelikulako atzeapenakin ta lotsa puta gabe.</p>
         <p class="eyebrow hero-eyebrow" data-hero-item>Archivo visual de Denis Villeneuve · 2021-2024</p>
         <h1 class="home-hero__title" data-hero-item><span>DUNE</span><small>Explorador visual</small></h1>
         <p class="home-hero__intro" data-hero-item>Dos películas. Un planeta. Una lucha por el poder.<br>Sigue la historia, entiende las fuerzas y navega sin perderte.</p>

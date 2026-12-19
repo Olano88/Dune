@@ -28,6 +28,14 @@ test('recorre todas las secciones sin errores de ejecución', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
+test('conserva la ruta inicial al recargar la página', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/#\/inicio/);
+  await page.reload();
+  await expect(page.locator('.home-hero__title')).toContainText('DUNE');
+  await expect(page).toHaveURL(/#\/inicio/);
+});
+
 test('abre fichas relacionadas y permite cerrarlas con Escape', async ({ page }) => {
   await page.goto('/#/inicio');
   await page.locator('[data-entity-type="character"][data-entity-id="paul"]').first().click();

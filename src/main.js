@@ -260,6 +260,6 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 reducedMotion.addEventListener('change', setupAnimations);
 desktopNavigation.addEventListener('change', (event) => { if (event.matches) closeMobileMenu(); });
-if (!window.location.hash) window.history.replaceState(null, '', routeHash('inicio', null, { part: currentPart }).slice(1));
+if (!window.location.hash) window.history.replaceState(null, '', routeHash('inicio', null, { part: currentPart }));
 syncPartSelector();
 handleRoute();

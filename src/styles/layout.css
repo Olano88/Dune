@@ -58,6 +58,7 @@ main { min-height: 80vh; }
 .home-hero__grain { position: absolute; inset: 0; background: radial-gradient(circle at 70% 45%, transparent 0 20%, rgba(0,0,0,.1) 65%); }
 .home-hero__content { position: relative; z-index: 2; padding-top: 40px; }
 .hero-eyebrow { margin-bottom: 26px; color: var(--sand-2); }
+.home-hero__tagline { max-width: 760px; margin-bottom: 26px; color: var(--gold-light); font-family: var(--font-display); font-size: clamp(22px, 3vw, 42px); line-height: 1.1; letter-spacing: -.015em; }
 .home-hero__title { display: flex; flex-direction: column; align-items: flex-start; }
 .home-hero__title > span { font-size: clamp(112px, 16vw, 244px); font-weight: 400; letter-spacing: .13em; line-height: .73; text-shadow: 0 8px 45px rgba(0,0,0,.25); }
 .home-hero__title small { margin-top: 32px; color: var(--gold-light); font-family: var(--font-body); font-size: 10px; font-weight: 500; letter-spacing: .58em; text-transform: uppercase; }
