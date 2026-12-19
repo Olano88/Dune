@@ -1,0 +1,34 @@
+:root {
+  --ink-0: #090a0a;
+  --ink-1: #0f100f;
+  --ink-2: #151512;
+  --ink-3: #1c1b17;
+  --ink-4: #28251f;
+  --sand-1: #eee4d1;
+  --sand-2: #d5c7ae;
+  --sand-3: #aa9a80;
+  --sand-4: #7d7262;
+  --gold: #c49a60;
+  --gold-light: #dfbc83;
+  --gold-dark: #80613c;
+  --rust: #a9563b;
+  --fremen: #78a0a3;
+  --bene: #a292ae;
+  --success: #89a58e;
+  --danger: #ca7156;
+  --line: rgba(213, 199, 174, 0.14);
+  --line-strong: rgba(213, 199, 174, 0.28);
+  --surface: rgba(28, 27, 23, 0.72);
+  --surface-solid: #191814;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --page: min(1400px, calc(100vw - 96px));
+  --header-height: 80px;
+  --radius: 2px;
+  --radius-lg: 6px;
+  --shadow-lg: 0 32px 100px rgba(0, 0, 0, 0.48);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1024px) { :root { --page: min(100% - 48px, 1400px); --header-height: 70px; } }
+@media (max-width: 640px) { :root { --page: calc(100% - 32px); --header-height: calc(62px + env(safe-area-inset-top)); } }

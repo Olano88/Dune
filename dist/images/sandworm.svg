@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Shai-Hulud</title><desc id="desc">Ilustración original de un gusano de arena colosal emergiendo junto a una cosechadora de especia.</desc>
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#161311"/><stop offset=".55" stop-color="#a16e42"/><stop offset="1" stop-color="#d0a366"/></linearGradient><linearGradient id="d" x2="0" y2="1"><stop stop-color="#b9824c"/><stop offset="1" stop-color="#211913"/></linearGradient><radialGradient id="m"><stop stop-color="#090909"/><stop offset=".65" stop-color="#18130f"/><stop offset=".7" stop-color="#8c633f"/><stop offset="1" stop-color="#3b2b20"/></radialGradient><filter id="g"><feTurbulence baseFrequency=".8" numOctaves="2"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .09 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
+<g filter="url(#g)"><path fill="url(#s)" d="M0 0h1600v900H0z"/><circle cx="1240" cy="190" r="90" fill="#e2c18b" opacity=".55"/>
+<path d="M710 710Q625 338 818 133q135-142 296 12 163 158 106 565Z" fill="#33271e"/>
+<ellipse cx="984" cy="287" rx="233" ry="221" fill="url(#m)" transform="rotate(12 984 287)"/>
+<g fill="none" stroke="#bd9462" stroke-opacity=".42" stroke-width="13"><ellipse cx="984" cy="287" rx="196" ry="185" transform="rotate(12 984 287)"/><ellipse cx="984" cy="287" rx="153" ry="143" transform="rotate(12 984 287)"/><ellipse cx="984" cy="287" rx="111" ry="102" transform="rotate(12 984 287)"/></g>
+<g stroke="#8c6c4c" stroke-width="8" opacity=".7"><path d="m840 150 58 94m-19-130 49 105m16-122 21 115m47-106-4 112m69-89-33 99m91-54-61 84m102-18-82 57"/></g>
+<path d="M0 690q420-180 790-10 360 166 810-78v298H0Z" fill="url(#d)"/><path d="M0 790q450-112 820-24t780-66v200H0Z" fill="#2d2118"/>
+<g transform="translate(380 625)" fill="#171514" stroke="#bc915b" stroke-opacity=".35"><path d="M0 30h180l28 62H-18Z"/><path d="M24 0h115l25 35H9Z"/><path d="M55-20h49v23H55z"/><path d="M-8 91h208v22H-8z"/><path d="M10 113v18m30-18v18m30-18v18m30-18v18m30-18v18m30-18v18m30-18v18" stroke-width="8"/></g>
+<path d="M0 0h1600v900H0Z" fill="#b77d47" opacity=".09"/></g></svg>

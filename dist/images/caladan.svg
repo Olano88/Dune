@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Caladan</title><desc id="desc">Ilustración original de una fortaleza sobre acantilados oscuros y un mar tormentoso.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#11171b"/><stop offset="1" stop-color="#6c7878"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#536064"/><stop offset="1" stop-color="#111a20"/></linearGradient><filter id="g"><feTurbulence baseFrequency=".7" numOctaves="3"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .08 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter></defs>
+<g filter="url(#g)"><path fill="url(#sky)" d="M0 0h1600v900H0z"/><path d="M0 0h1600v180Q1200 90 900 180T0 115Z" fill="#090e12" opacity=".65"/>
+<path d="M0 530q330-50 590 0t510-10 500 5v375H0Z" fill="url(#sea)"/>
+<g fill="none" stroke="#c2ccca" stroke-opacity=".25" stroke-width="3"><path d="M0 620q180-35 360 0t360 0 360 0 360 0 360 0"/><path d="M0 710q220-42 440 0t440 0 440 0 440 0"/><path d="M0 810q260-48 520 0t520 0 520 0"/></g>
+<path d="m840 900 100-415 85-65 42-205 250-24 58 238 92 65 133 406Z" fill="#151b1d"/><path d="m1030 900 34-496 75-75 35-154 107 15 24 247 80 463Z" fill="#242c2d"/>
+<g fill="#111719" stroke="#738080" stroke-opacity=".25"><path d="M1050 420V180h78v-82h98v72h76v250Z"/><path d="M1100 180V62h42v118m25 0V25h38v155"/><path d="M990 450V275h60v175"/></g>
+<g fill="#c69b5e" opacity=".55"><path d="M1138 218h8v34h-8zm48 0h8v34h-8zm48 0h8v34h-8zm-96 78h8v34h-8zm48 0h8v34h-8zm48 0h8v34h-8z"/></g>
+<path d="M0 0h1600v900H0Z" fill="#17232c" opacity=".12"/></g></svg>

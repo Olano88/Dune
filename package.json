@@ -1,0 +1,27 @@
+{
+  "name": "dune-explorador-visual",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Enciclopedia visual interactiva de Dune (2021)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:qa": "node scripts/visual-qa.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.6",
+    "@fontsource/manrope": "^5.2.6",
+    "d3": "^7.9.0",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "vite": "^7.1.7",
+    "vitest": "^5.1.2"
+  }
+}

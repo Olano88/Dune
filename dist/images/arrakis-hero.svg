@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Las dunas de Arrakis</title><desc id="desc">Ilustración original de un viajero solitario ante dunas inmensas, un sol pálido y dos lunas.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b0b0d"/><stop offset=".45" stop-color="#5d3d2a"/><stop offset="1" stop-color="#bd8b52"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#f7dfac"/><stop offset=".7" stop-color="#d9ad70"/><stop offset="1" stop-color="#b87b45" stop-opacity="0"/></radialGradient>
+ <linearGradient id="d1" x2="0" y2="1"><stop stop-color="#b27d48"/><stop offset="1" stop-color="#543823"/></linearGradient>
+ <linearGradient id="d2" x2=".8" y2="1"><stop stop-color="#d0a068"/><stop offset=".4" stop-color="#8b5e39"/><stop offset="1" stop-color="#2b211a"/></linearGradient>
+ <linearGradient id="d3" x2="0" y2="1"><stop stop-color="#8f603d"/><stop offset="1" stop-color="#161413"/></linearGradient>
+ <filter id="grain"><feTurbulence baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .1 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+</defs>
+<g filter="url(#grain)">
+<path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+<circle cx="1190" cy="300" r="215" fill="url(#sun)" opacity=".72"/><circle cx="1190" cy="300" r="113" fill="#e4c18b" opacity=".86"/>
+<circle cx="1400" cy="116" r="34" fill="#d5c8ae" opacity=".36"/><circle cx="1310" cy="174" r="14" fill="#d5c8ae" opacity=".22"/>
+<path d="M0 610Q260 475 520 598T1020 570t580-60v490H0Z" fill="#785135" opacity=".5"/>
+<path d="M0 704Q330 420 720 662q310-174 880-58v396H0Z" fill="url(#d1)"/>
+<path d="M0 770q360-222 718-80 292 117 882-143v453H0Z" fill="url(#d2)"/>
+<path d="M0 870q380-180 800-68 360 96 800-99v297H0Z" fill="url(#d3)"/>
+<g fill="none" stroke="#d9b27b" stroke-opacity=".15"><path d="M90 791q280-130 560-74"/><path d="M190 822q255-106 490-62"/><path d="M1010 738q260-45 450-125"/><path d="M960 777q250-20 470-116"/></g>
+<g transform="translate(1050 660)" fill="#111113"><ellipse cx="0" cy="87" rx="26" ry="5" opacity=".3"/><path d="M-9 21-21 84h39L10 24Z"/><path d="m-8 24-17 39 8 3 18-32m10-8 15 33-7 4-17-28"/><circle cy="10" r="10"/><path d="m-7 3 11-8 9 13-7 6Z"/></g>
+<path d="M0 0h720L380 1000H0Z" fill="#08090a" opacity=".5"/>
+</g></svg>
