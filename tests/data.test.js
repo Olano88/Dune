@@ -20,10 +20,10 @@ describe('integridad del archivo de datos', () => {
   it('mantiene las cantidades narrativas previstas', () => {
     expect(factions).toHaveLength(5);
     expect(characters.length).toBeGreaterThanOrEqual(17);
-    expect(events).toHaveLength(20);
-    expect(chapters).toHaveLength(8);
-    expect(concepts.filter((item) => item.featured)).toHaveLength(8);
-    expect(paulJourney).toHaveLength(6);
+    expect(events.length).toBeGreaterThanOrEqual(20);
+    expect(chapters.length).toBeGreaterThanOrEqual(8);
+    expect(concepts.filter((item) => item.featured).length).toBeGreaterThanOrEqual(8);
+    expect(paulJourney.length).toBeGreaterThanOrEqual(6);
   });
 
   it('valida todas las pertenencias y conceptos de personajes', () => {

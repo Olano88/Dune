@@ -128,21 +128,21 @@ export const chapters = [
   },
   {
     id: 'muad-dib',
-    part: 'part2', number: 'IX', title: 'Muad?Dib entre los Fremen', subtitle: 'El desierto se convierte en hogar', image: '/images/arrakis-hero.svg', events: ['spice-harvest-ambush', 'life-in-sietch'], concepts: ['fremen', 'spice', 'water'],
+    part: 'part2', number: 'IX', title: "Muad'Dib entre los Fremen", subtitle: 'El desierto se convierte en hogar', image: '/images/arrakis-hero.svg', events: ['spice-harvest-ambush', 'life-in-sietch'], concepts: ['fremen', 'spice', 'water'],
     intro: 'La supervivencia deja de ser suficiente: Paul empieza a vivir como Fremen y a luchar junto a ellos.',
     paragraphs: [
       'En Parte Dos, Paul y Jessica ya no son fugitivos aislados. Se integran en Sietch Tabr y aprenden la vida diaria del desierto: conservar agua, moverse por la arena y confiar en la comunidad. Chani deja de ser solo una visi?n y se convierte en una persona concreta que entrena a Paul y comparte con ?l la guerra contra los Harkonnen.',
-      'Las emboscadas a las cosechadoras de especia muestran el cambio. Paul combate junto a Stilgar y Chani, usa el terreno a su favor y gana reputaci?n bajo el nombre de Muad?Dib. Para los Harkonnen es una amenaza; para algunos Fremen, una se?al. Pero la leyenda crece m?s r?pido que la voluntad de Paul de controlarla.'
+      'Las emboscadas a las cosechadoras de especia muestran el cambio. Paul combate junto a Stilgar y Chani, usa el terreno a su favor y gana reputación bajo el nombre de Muad\'Dib. Para los Harkonnen es una amenaza; para algunos Fremen, una señal. Pero la leyenda crece más rápido que la voluntad de Paul de controlarla.'
     ],
     flow: [
-      { event: 'spice-harvest-ambush', title: 'Ataque a la especia', text: 'Muad?Dib golpea a los Harkonnen.' },
+      { event: 'spice-harvest-ambush', title: 'Ataque a la especia', text: 'Muad\'Dib golpea a los Harkonnen.' },
       { event: 'life-in-sietch', title: 'Vida en el sietch', text: 'Paul aprende a pertenecer.' },
       { event: 'muad-dib-rises', title: 'La leyenda crece', text: 'El nombre se extiende.' },
     ],
   },
   {
     id: 'profecia-y-poder',
-    part: 'part2', number: 'X', title: 'La profec?a se vuelve poder', subtitle: 'Fe, pol?tica y una elecci?n peligrosa', image: '/images/bene-gesserit.svg', events: ['water-of-life', 'south-awakening', 'feyd-introduction'], concepts: ['water-of-life', 'lisan-al-gaib', 'bene-gesserit', 'visions'],
+    part: 'part2', number: 'X', title: 'La profec?a se vuelve poder', subtitle: 'Fe, pol?tica y una elecci?n peligrosa', image: '/images/paul-journey.svg', events: ['water-of-life', 'south-awakening', 'feyd-introduction'], concepts: ['water-of-life', 'lisan-al-gaib', 'bene-gesserit', 'visions'],
     intro: 'Paul teme la guerra santa, pero el camino al poder pasa por aceptar la fe que lo rodea.',
     paragraphs: [
       'Jessica bebe el Agua de la Vida y se convierte en Reverenda Madre. El ritual la une al pasado de las mujeres Fremen y tambi?n refuerza la narrativa mesi?nica alrededor de su hijo. Es una victoria espiritual con consecuencias pol?ticas: la fe puede movilizar ej?rcitos.',
@@ -156,7 +156,7 @@ export const chapters = [
   },
   {
     id: 'caida-del-imperio',
-    part: 'part2', number: 'XI', title: 'La ca?da del Imperio en Arrakis', subtitle: 'Venganza, trono y guerra abierta', image: '/images/arrakeen.svg', events: ['attack-on-arrakeen', 'final-duel'], concepts: ['sandworms', 'spice', 'lisan-al-gaib'],
+    part: 'part2', number: 'XI', title: 'La ca?da del Imperio en Arrakis', subtitle: 'Venganza, trono y guerra abierta', image: '/images/sandworm.svg', events: ['attack-on-arrakeen', 'final-duel'], concepts: ['sandworms', 'spice', 'lisan-al-gaib'],
     intro: 'La guerra deja de ser oculta. Paul lleva a los Fremen a Arrakeen y enfrenta al Emperador.',
     paragraphs: [
       'La ofensiva final combina poder Fremen y s?mbolo pol?tico. Paul monta gusanos, rompe las defensas y lleva la lucha al coraz?n de Arrakeen. La ca?da de los Harkonnen no es solo venganza por la Casa Atreides: es el colapso del orden que permiti? la traici?n original.',

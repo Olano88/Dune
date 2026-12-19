@@ -121,32 +121,46 @@ export const concepts = [
     parts: ['part1','part2'], title: 'Ornitópteros', icon: '⋈', featured: false, status: 'film', subtitle: 'Vuelo entre dunas y tormentas',
     summary: 'Aeronaves de alas móviles usadas para transporte, vigilancia, rescate y combate en Arrakis.',
     explanation: ['Su diseño de alas articuladas recuerda al vuelo de los insectos. Permiten llegar a zonas donde los gusanos hacen peligrosa la superficie, aunque las tormentas siguen siendo una amenaza extrema.'], importance: 'Conectan los espacios de la película y hacen posible tanto el rescate de la cosechadora como varias huidas.', inFilm: 'Paul y Jessica escapan dos veces en ornitóptero: primero de sus captores y después de la estación ecológica.', related: ['sandworms'], events: ['spice-rescue', 'voice-escape', 'coriolis-storm'],
-  },,
+  },
   {
     id: 'water-of-life',
     parts: ['part2'], title: 'Agua de la Vida', subtitle: 'Veneno sagrado, memoria y poder', icon: '~', featured: true, status: 'film',
-    summary: 'Un l?quido venenoso usado en rituales Fremen y Bene Gesserit. Quien logra transmutarlo obtiene acceso a memorias y una conciencia ampliada.',
+    summary: 'Un líquido venenoso usado en rituales Fremen y Bene Gesserit. Quien logra transmutarlo obtiene acceso a memorias y una conciencia ampliada.',
     explanation: [
       'En Parte Dos, Jessica toma el Agua de la Vida durante un ritual en el sietch. Sobrevivir al veneno la transforma en Reverenda Madre para los Fremen.',
-      'El proceso no solo afecta a Jessica: tambi?n impacta a la hija que lleva en el vientre. M?s tarde, Paul bebe el Agua de la Vida y su visi?n del futuro se vuelve m?s amplia y peligrosa.'
+      'El proceso no solo afecta a Jessica: también impacta a la hija que lleva en el vientre. Más tarde, Paul bebe el Agua de la Vida y su visión del futuro se vuelve más amplia y peligrosa.'
     ],
-    importance: 'Convierte la fe y la biolog?a en poder pol?tico. Sin este paso, Paul no podr?a reclamar el lugar mesi?nico que termina usando.',
+    importance: 'Convierte la fe y la biología en poder político. Sin este paso, Paul no podría reclamar el lugar mesiánico que termina usando.',
     inFilm: 'Se muestra como un ritual de vida o muerte, con agua, veneno y un cambio visible en quien lo supera.',
     related: ['bene-gesserit', 'lisan-al-gaib', 'visions', 'water'],
     events: ['water-of-life', 'south-awakening'],
   },
   {
     id: 'muad-dib-name',
-    parts: ['part2'], title: 'Muad?Dib', subtitle: 'El nombre de guerra de Paul', icon: 'M', featured: false, status: 'film',
+    parts: ['part2'], title: 'Muad’Dib', subtitle: 'El nombre de guerra de Paul', icon: 'M', featured: false, status: 'film',
     summary: 'Nombre que Paul adopta entre los Fremen. Representa su nueva identidad como guerrero del desierto.',
     explanation: [
-      'Muad?Dib es el nombre que Paul elige para vivir entre los Fremen. Con ?l lidera ataques y se gana respeto real.',
-      'Al mismo tiempo, el nombre se carga de significado religioso para quienes creen en la profec?a, separando al Paul humano del s?mbolo pol?tico.'
+      'Muad’Dib es el nombre que Paul elige para vivir entre los Fremen. Con él lidera ataques y se gana respeto real.',
+      'Al mismo tiempo, el nombre se carga de significado religioso para quienes creen en la profecía, separando al Paul humano del símbolo político.'
     ],
-    importance: 'Muestra la doble identidad de Paul: miembro del sietch y figura mesi?nica.',
+    importance: 'Muestra la doble identidad de Paul: miembro del sietch y figura mesiánica.',
     inFilm: 'Los Fremen lo nombran en cantos y batallas; los Harkonnen aprenden a temerlo.',
     related: ['fremen', 'lisan-al-gaib', 'visions'],
     events: ['spice-harvest-ambush', 'muad-dib-rises', 'ride-the-worm'],
+  }
+,
+  {
+    id: 'water',
+    parts: ['part1','part2'], title: 'Agua y supervivencia', subtitle: 'El recurso más valioso en Arrakis', icon: 'W', featured: false, status: 'film',
+    summary: 'En Arrakis el agua vale más que el oro. Marca la cultura Fremen y cada decisión de supervivencia.',
+    explanation: [
+      'Los trajes destiladores, los rituales y la disciplina Fremen existen porque perder agua puede significar morir.',
+      'La escasez de agua explica por qué la confianza, el duelo y la comunidad funcionan de forma distinta en el desierto.'
+    ],
+    importance: 'Ayuda a entender la vida Fremen más all? de la guerra y la profecía.',
+    inFilm: 'Se ve en los trajes destiladores, las reglas del sietch y la forma en que los Fremen valoran cada gota.',
+    related: ['stillsuits', 'ecology', 'fremen'],
+    events: ['water-of-life', 'life-in-sietch', 'coriolis-storm'],
   }
 
 ];

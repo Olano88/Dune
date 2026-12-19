@@ -1,7 +1,7 @@
 import * as d3 from 'd3';
-import { characters, factionRelationships, factions, relationships, relationTypes } from '../data/index.js';
+import { characters, factionRelationships, factions, relationships, relationTypes, filterByPart } from '../data/index.js';
 
-export function createRelationshipNetwork(container, { onSelect }) {
+export function createRelationshipNetwork(container, { onSelect, part = 'all' }) {
   let activeFaction = 'all';
   let activeRelation = 'all';
   let simulation;
@@ -28,8 +28,10 @@ export function createRelationshipNetwork(container, { onSelect }) {
     const compact = mobile.matches;
     width = compact ? 520 : 1200;
     height = compact ? 850 : 760;
-    const visibleCharacters = characters.filter((character) => activeFaction === 'all' || character.factions.includes(activeFaction));
-    const factionNodes = factions.map((data) => ({ id: key('faction', data.id), type: 'faction', data, radius: compact ? 46 : 43, x: width / 2, y: height / 2 }));
+    const baseCharacters = filterByPart(characters, part);
+    const baseFactions = filterByPart(factions, part);
+    const visibleCharacters = baseCharacters.filter((character) => activeFaction === 'all' || character.factions.includes(activeFaction));
+    const factionNodes = baseFactions.map((data) => ({ id: key('faction', data.id), type: 'faction', data, radius: compact ? 46 : 43, x: width / 2, y: height / 2 }));
     const characterNodes = visibleCharacters.map((data, index) => ({ id: key('character', data.id), type: 'character', data, radius: compact ? 28 : 24, x: width / 2 + Math.cos(index) * (compact ? 130 : 180), y: height / 2 + Math.sin(index) * (compact ? 130 : 180) }));
     currentNodes = [...factionNodes, ...characterNodes];
     const nodeIds = new Set(currentNodes.map((node) => node.id));

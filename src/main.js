@@ -17,7 +17,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createDetailPanel } from './components/detail-panel.js';
 import { createSearch } from './components/search.js';
 import { entityTypes, sections, normalizePart } from './data/index.js';
-import { navigate, parseRoute, getStoredPart, setStoredPart, routeHash } from './router.js';
+import { navigate, parseRoute, getStoredPart, hasPartPreference, setStoredPart, routeHash } from './router.js';
 import { icon, renderPartSelector } from './utils/dom.js';
 import { renderConcepts } from './views/concepts.js';
 import { renderFactions } from './views/factions.js';
@@ -131,6 +131,7 @@ function setupAnimations() {
 }
 
 function renderSection(force = false) {
+  closePageIndexSheet();
   const route = parseRoute();
   const sectionChanged = currentSection !== route.section;
   if (!sectionChanged && !force) return;
@@ -140,7 +141,7 @@ function renderSection(force = false) {
   currentSection = route.section;
   main.innerHTML = '';
   main.dataset.section = currentSection;
-  cleanupView = renderers[currentSection](main, { onSelect: openEntity, part: currentPart, setPart }) || (() => {});
+  cleanupView = renderers[currentSection](main, { onSelect: openEntity, part: currentPart, setPart, showPartPrompt: !hasPartPreference() }) || (() => {});
   const section = sections.find((item) => item.id === currentSection);
   document.title = `${section.id === 'inicio' ? 'DUNE — Explorador visual' : `${section.label} — DUNE · Explorador visual`}`;
   document.querySelectorAll('[data-nav-section]').forEach((link) => {
@@ -152,12 +153,12 @@ function renderSection(force = false) {
   document.querySelector('#mobile-location-index').textContent = section.index;
   document.querySelector('#mobile-location-title').textContent = section.title;
   closeMobileMenu();
-  if (sectionChanged) window.scrollTo({ top: 0, behavior: 'instant' });
+  if (sectionChanged) window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   setupAnimations();
   if (pendingAnchor) {
     const anchor = pendingAnchor;
     pendingAnchor = null;
-    requestAnimationFrame(() => document.querySelector(`#${anchor}`)?.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' }));
+    requestAnimationFrame(() => document.querySelector(`#${anchor}`)?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' }));
   }
 }
 
@@ -171,16 +172,66 @@ function handleRoute() {
   else if (entityDialog.open) detailPanel.close();
 }
 
+function closePageIndexSheet() {
+  const sheet = document.querySelector('[data-page-index-sheet]');
+  const fab = document.querySelector('[data-page-index-fab]');
+  if (sheet) sheet.hidden = true;
+  if (fab) fab.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('index-open');
+}
+function openPageIndexSheet() {
+  const sheet = document.querySelector('[data-page-index-sheet]');
+  const fab = document.querySelector('[data-page-index-fab]');
+  if (!sheet) return;
+  sheet.hidden = false;
+  fab?.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('index-open');
+  sheet.querySelector('[data-page-index-close]')?.focus();
+}
+function closeTermTips(except = null) {
+  document.querySelectorAll('[data-term-tip].is-open').forEach((tip) => {
+    if (except && tip === except) return;
+    tip.classList.remove('is-open');
+    tip.setAttribute('aria-expanded', 'false');
+  });
+}
+
 document.addEventListener('click', (event) => {
+  const term = event.target.closest('[data-term-tip]');
+  if (term) {
+    event.preventDefault();
+    const willOpen = !term.classList.contains('is-open');
+    closeTermTips(term);
+    term.classList.toggle('is-open', willOpen);
+    term.setAttribute('aria-expanded', String(willOpen));
+    return;
+  }
+  closeTermTips();
+
   const partButton = event.target.closest('[data-part-select]');
   if (partButton) { setPart(partButton.dataset.partSelect); return; }
+
+  const pageIndexFab = event.target.closest('[data-page-index-fab]');
+  if (pageIndexFab) { openPageIndexSheet(); return; }
+  if (event.target.closest('[data-page-index-close]')) { closePageIndexSheet(); document.querySelector('[data-page-index-fab]')?.focus(); return; }
+  const indexLink = event.target.closest('[data-page-index-link]');
+  if (indexLink) {
+    event.preventDefault();
+    const target = document.querySelector(indexLink.getAttribute('href'));
+    closePageIndexSheet();
+    target?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', indexLink.getAttribute('href'));
+    return;
+  }
+  if (event.target.closest('[data-page-index-sheet]') && !event.target.closest('.page-index-sheet__inner')) { closePageIndexSheet(); return; }
+
   const entity = event.target.closest('[data-entity-type][data-entity-id]');
   if (entity) { event.preventDefault(); openEntity(entity.dataset.entityType, entity.dataset.entityId); return; }
   const route = event.target.closest('[data-goto-route]');
-  if (route) { closeMobileMenu(); navigate(route.dataset.gotoRoute, null, { part: currentPart }); return; }
-  if (event.target.closest('[data-open-search]')) { closeMobileMenu(); search.open(); return; }
+  if (route) { closeMobileMenu(); closePageIndexSheet(); navigate(route.dataset.gotoRoute, null, { part: currentPart }); return; }
+  if (event.target.closest('[data-open-search]')) { closeMobileMenu(); closePageIndexSheet(); search.open(); return; }
   if (event.target.closest('[data-close-search]')) { searchDialog.close(); return; }
-  if (event.target.closest('[data-back-top]')) { window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' }); return; }
+  if (event.target.closest('[data-back-top]')) { window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }); return; }
   if (event.target.closest('.menu-trigger')) {
     if (mainNav.classList.contains('is-open')) closeMobileMenu({ restoreFocus: true });
     else openMobileMenu();
@@ -191,13 +242,14 @@ document.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
-    event.preventDefault();
-    closeMobileMenu({ restoreFocus: true });
-    return;
+  if (event.key === 'Escape') {
+    if (document.querySelector('[data-term-tip].is-open')) { closeTermTips(); return; }
+    const sheet = document.querySelector('[data-page-index-sheet]');
+    if (sheet && !sheet.hidden) { event.preventDefault(); closePageIndexSheet(); document.querySelector('[data-page-index-fab]')?.focus(); return; }
+    if (mainNav.classList.contains('is-open')) { event.preventDefault(); closeMobileMenu({ restoreFocus: true }); return; }
   }
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); closeMobileMenu(); if (!searchDialog.open) search.open(); }
-  if (event.key === '/' && !event.target.closest('input, textarea, select') && !entityDialog.open) { event.preventDefault(); closeMobileMenu(); search.open(); }
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); closeMobileMenu(); closePageIndexSheet(); if (!searchDialog.open) search.open(); }
+  if (event.key === '/' && !event.target.closest('input, textarea, select') && !entityDialog.open) { event.preventDefault(); closeMobileMenu(); closePageIndexSheet(); search.open(); }
 });
 searchDialog.addEventListener('click', (event) => { if (event.target === searchDialog) searchDialog.close(); });
 window.addEventListener('hashchange', handleRoute);

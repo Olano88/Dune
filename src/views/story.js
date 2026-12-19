@@ -1,7 +1,7 @@
 ﻿import { chapters, concepts, filterByPart } from '../data/index.js';
-import { entityButton, icon, sectionHeading, sourceBadge, partBadge, renderSpoilerNotice, pageSummary, pageIndex, nextStep } from '../utils/dom.js';
+import { entityButton, icon, sectionHeading, sourceBadge, partBadge, renderSpoilerNotice, pageSummary, pageIndex, nextStep, routeGuide, revelationTag, term } from '../utils/dom.js';
 
-export function renderStory(container, { part = 'all' } = {}) {
+export function renderStory(container, { part = 'all', showPartPrompt = false } = {}) {
   const visibleChapters = filterByPart(chapters, part);
   const partLabelText = part === 'part2' ? 'Parte Dos (2024)' : part === 'part1' ? 'Parte Uno (2021)' : 'Parte Uno y Parte Dos';
   container.innerHTML = `<div class="page-shell page-top">
@@ -18,7 +18,7 @@ export function renderStory(container, { part = 'all' } = {}) {
       <div class="chapters">
         ${visibleChapters.map((chapter, index) => `<article class="chapter" id="chapter-${chapter.id}" data-chapter="${chapter.id}">
           <div class="chapter__visual"><img src="${chapter.image}" alt="" loading="lazy" /><span class="chapter__visual-number" aria-hidden="true">${chapter.number}</span><span class="chapter__visual-caption">CAPÍTULO ${String(index + 1).padStart(2, '0')} / ${chapter.subtitle}</span></div>
-          <header class="chapter__header"><p class="eyebrow">Capítulo ${chapter.number} ${partBadge(chapter.part)}</p><h2>${chapter.title}</h2><p class="chapter__intro">${chapter.intro}</p></header>
+          <header class="chapter__header"><p class="eyebrow">Capítulo ${chapter.number} ${partBadge(chapter.part)} ${revelationTag(chapter.part)}</p><h2>${chapter.title}</h2><p class="chapter__intro">${chapter.intro}</p></header>
           <div class="chapter__body">${chapter.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
           <details class="chapter-details"><summary>Ver flujo causal y conexiones</summary>
             <div class="chapter-flow"><div class="chapter-flow__title">${icon('network')}<span>Secuencia de causa y efecto</span></div><div class="chapter-flow__nodes">${chapter.flow.map((step, stepIndex) => `<button class="chapter-flow__node" data-entity-type="event" data-entity-id="${step.event}"><span>${String(stepIndex + 1).padStart(2, '0')}</span><strong>${step.title}</strong><small>${step.text}</small></button>${stepIndex < chapter.flow.length - 1 ? '<i aria-hidden="true">→</i>' : ''}`).join('')}</div></div>
@@ -33,11 +33,11 @@ export function renderStory(container, { part = 'all' } = {}) {
 
   const navButtons = [...container.querySelectorAll('.chapter-nav [data-chapter-target]')];
   function scrollToChapter(id) {
-    container.querySelector(`#chapter-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    container.querySelector(`#chapter-${id}`)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
   const clickHandler = (event) => {
     const indexLink = event.target.closest('[data-page-index-link]');
-    if (indexLink) { event.preventDefault(); container.querySelector(indexLink.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (indexLink) { event.preventDefault(); container.querySelector(indexLink.getAttribute('href'))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
     const button = event.target.closest('[data-chapter-target]');
     if (button) scrollToChapter(button.dataset.chapterTarget);
   };

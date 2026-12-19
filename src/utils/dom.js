@@ -58,13 +58,26 @@ export function renderPartSelector(selected = 'all', { compact = false } = {}) {
   </div>`;
 }
 
-export function renderSpoilerNotice(part = 'all', { compact = false } = {}) {
+export function renderSpoilerNotice(part = 'all', { compact = false, showPartPrompt = false } = {}) {
   const text = part === 'part2'
     ? 'Contiene spoilers completos de Dune: Parte Dos (2024).'
     : part === 'part1'
       ? 'Contiene spoilers completos de Dune (2021).'
       : 'Contiene spoilers completos de Dune (2021) y Dune: Parte Dos (2024).';
-  return `<div class="spoiler-notice ${compact ? 'spoiler-notice--compact' : ''}" data-reveal>${icon('eye')}<p><strong>Spoilers visibles.</strong> ${text}</p></div>`;
+  const prompt = showPartPrompt ? `
+    <div class="spoiler-notice__prompt" data-part-prompt>
+      <p><strong>?Primera vez?</strong> Puedes empezar solo por Parte Uno y cambiar cuando quieras.</p>
+      <div class="spoiler-notice__actions">
+        <button type="button" class="button button--ghost button--small" data-part-select="part1" data-part-remember="1">Empezar por Parte Uno</button>
+        <button type="button" class="button button--ghost button--small" data-part-select="all" data-part-remember="1">Ver ambas</button>
+      </div>
+    </div>` : '';
+  return `<div class="spoiler-notice ${compact ? 'spoiler-notice--compact' : ''}" data-reveal>${icon('eye')}<div class="spoiler-notice__body"><p><strong>Spoilers visibles.</strong> ${text}</p>${prompt}</div></div>`;
+}
+
+export function revelationTag(part = 'part1') {
+  if (part !== 'part2') return '';
+  return '<span class="revelation-tag" title="Este contenido revela eventos importantes de la Parte Dos">Revelación clave</span>';
 }
 
 export function listen(element, event, selector, handler) {
@@ -83,10 +96,17 @@ export function pageSummary(lead, bullets = []) {
 }
 
 export function pageIndex(items = []) {
-  return `<details class="page-index" data-reveal>
-    <summary><span>En esta página</span><span class="page-index__hint">Ir a una sección</span></summary>
+  return `<details class="page-index" data-reveal data-page-index>
+    <summary><span class="page-index__title">${icon('menu')} En esta página</span><span class="page-index__hint">Ir a una sección</span></summary>
     <nav class="page-index__links" aria-label="Índice de la página">${items.map(([href, label]) => `<a href="${href}" data-page-index-link>${label}</a>`).join('')}</nav>
-  </details>`;
+  </details>
+  <button type="button" class="page-index-fab" data-page-index-fab aria-expanded="false" aria-controls="page-index-sheet">${icon('menu')}<span>En esta página</span></button>
+  <div class="page-index-sheet" id="page-index-sheet" data-page-index-sheet hidden>
+    <div class="page-index-sheet__inner">
+      <div class="page-index-sheet__header"><strong>En esta página</strong><button type="button" class="icon-button" data-page-index-close aria-label="Cerrar Índice">${icon('close')}</button></div>
+      <nav class="page-index-sheet__links" aria-label="Índice de la página">${items.map(([href, label]) => `<a href="${href}" data-page-index-link>${label}</a>`).join('')}</nav>
+    </div>
+  </div>`;
 }
 
 export function nextStep(label, title, text, primary, secondary = '') {
@@ -94,4 +114,28 @@ export function nextStep(label, title, text, primary, secondary = '') {
     <div><p class="next-step__label">Siguiente paso recomendado</p><h3>${title}</h3><p>${text}</p></div>
     <div class="next-step__actions">${primary}${secondary}</div>
   </section>`;
+}
+
+
+export function routeGuide(currentId) {
+  const steps = [
+    { id: 'historia', label: 'Historia' },
+    { id: 'universo', label: 'Universo' },
+    { id: 'facciones', label: 'Facciones' },
+    { id: 'cronologia', label: 'Cronología' },
+    { id: 'conceptos', label: 'Conceptos' },
+    { id: 'paul', label: 'Paul' },
+  ];
+  return `<nav class="route-guide" aria-label="Ruta recomendada" data-reveal>
+    <span class="route-guide__label">Ruta recomendada</span>
+    <ol class="route-guide__steps">${steps.map((step, index) => {
+      const state = step.id === currentId ? 'is-current' : '';
+      return `<li class="${state}">${index > 0 ? '<span class="route-guide__sep" aria-hidden="true">?</span>' : ''}<a href="#/${step.id}" data-goto-route="${step.id}" ${step.id === currentId ? 'aria-current="step"' : ''}>${step.label}</a></li>`;
+    }).join('')}</ol>
+  </nav>`;
+}
+
+export function term(text, explanation) {
+  const safe = escapeHTML(explanation);
+  return `<button type="button" class="term-tip" data-term-tip aria-label="Definición: ${escapeHTML(text)}" aria-expanded="false">${text}<span class="term-tip__bubble" role="tooltip">${safe}</span></button>`;
 }

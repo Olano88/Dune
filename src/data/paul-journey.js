@@ -1,7 +1,6 @@
 export const paulJourney = [
   {
     id: 'heredero-caladan',
-    part: 'part1',
     part: 'part1', number: '01', title: 'El heredero', event: 'paul-training', place: 'Caladan',
     state: 'Protegido por su Casa, curioso y todavía libre para dudar del título.',
     abilities: 'Entrenamiento inicial con armas, práctica imperfecta de la Voz y educación política.',
@@ -12,8 +11,7 @@ export const paulJourney = [
   },
   {
     id: 'probado',
-    part: 'part1',
-    part: 'part1', number: '02', title: 'El evaluado', event: 'gom-jabbar', place: 'Caladan',
+    part: 'part1', number: '02', title: 'El evalúado', event: 'gom-jabbar', place: 'Caladan',
     state: 'Desafiante y asustado, pero capaz de gobernar su respuesta al dolor.',
     abilities: 'Autocontrol, letanía contra el miedo y resistencia ante una autoridad que utiliza la Voz.',
     vision: 'Mohiam relaciona sus sueños con la posibilidad de una capacidad excepcional.',
@@ -23,7 +21,6 @@ export const paulJourney = [
   },
   {
     id: 'signo',
-    part: 'part1',
     part: 'part1', number: '03', title: 'El signo vivo', event: 'arrival-arrakis', place: 'Arrakeen',
     state: 'Observador y sensible a un mundo que parece reconocerlo antes de conocerlo.',
     abilities: 'Lectura creciente del entorno, defensa ante el cazador-buscador y percepción de señales Fremen.',
@@ -34,7 +31,6 @@ export const paulJourney = [
   },
   {
     id: 'superviviente',
-    part: 'part1',
     part: 'part1', number: '04', title: 'El superviviente', event: 'tent-visions', place: 'Desierto',
     state: 'Enlutado, furioso y despojado de la seguridad que daba sentido a su título.',
     abilities: 'Uso efectivo de la Voz, supervivencia con traje destilador y cooperación plena con Jessica.',
@@ -45,7 +41,6 @@ export const paulJourney = [
   },
   {
     id: 'adaptado',
-    part: 'part1',
     part: 'part1', number: '05', title: 'El que aprende a ceder', event: 'coriolis-storm', place: 'Desierto profundo',
     state: 'Exhausto tras perder a Leto, Duncan y Kynes, obligado a confiar en otra forma de conocimiento.',
     abilities: 'Adaptación al ritmo de la tormenta, marcha irregular sobre la arena y uso práctico del fremkit.',
@@ -56,7 +51,6 @@ export const paulJourney = [
   },
   {
     id: 'fremen-paul',
-    part: 'part1',
     part: 'part1', number: '06', title: 'El forastero aceptado', event: 'jamis-duel', place: 'Territorio Fremen',
     state: 'Más decidido externamente, pero marcado por su primera muerte y por una visión que no se cumplió como esperaba.',
     abilities: 'Combate real, resistencia al dolor y capacidad de actuar como campeón dentro de una norma Fremen.',
@@ -65,6 +59,37 @@ export const paulJourney = [
     pressure: 'Las reglas de admisión Fremen, el papel del Lisan al-Gaib y la posibilidad de usar ese reconocimiento como poder.',
     change: 'Decide quedarse. No obtiene un final triunfal: entra en una comunidad y en una historia cuyo coste acaba de experimentar por primera vez.',
   },
+  {
+    id: 'muad-dib-sietch',
+    part: 'part2', number: '07', title: 'Muad’Dib', event: 'life-in-sietch', place: 'Sietch Tabr',
+    state: 'Integrado entre los Fremen, pero observado como posible profeta.',
+    abilities: 'Combate en desierto, idioma/costumbres Fremen, liderazgo en emboscadas.',
+    vision: 'Sigue viendo la guerra santa, ahora más cerca.',
+    desire: 'Vivir con Chani y proteger a los Fremen sin convertirse en mito.',
+    pressure: 'La fe de Stilgar y la propaganda Bene Gesserit.',
+    change: 'Su nombre deja de ser solo Paul: Muad’Dib se vuelve símbolo.',
+  },
+  {
+    id: 'agua-de-vida',
+    part: 'part2', number: '08', title: 'El despertar', event: 'south-awakening', place: 'Sur de Arrakis',
+    state: 'Acorralado por la guerra y por la expectativa religiosa.',
+    abilities: 'Visión ampliada tras el Agua de la Vida, autoridad sobre su leyenda.',
+    vision: 'Ve caminos de poder y destrucción a escala imperial.',
+    desire: 'Evitar el peor futuro.',
+    pressure: 'La necesidad de vencer al Emperador y a los Harkonnen.',
+    change: 'Acepta usar la profecía como arma política.',
+  },
+  {
+    id: 'emperador',
+    part: 'part2', number: '09', title: 'El Emperador', event: 'final-duel', place: 'Arrakeen',
+    state: 'Ya no es un refugiado: es una fuerza que puede derribar al Imperio.',
+    abilities: 'Mando Fremen, estrategia política, legitimidad religiosa.',
+    vision: 'La guerra prometida queda abierta.',
+    desire: 'Imponer justicia por su familia y controlar el resultado.',
+    pressure: 'El juego imperial, la venganza y la fe de sus seguidores.',
+    change: 'Gana el trono, pero pierde la salida simple que quería con Chani.',
+  }
+
 ];
 
 export const visionCases = [

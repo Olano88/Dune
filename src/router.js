@@ -27,12 +27,22 @@ export function routeHash(section, entity = null, extra = {}) {
   return `#/${section}${query ? `?${query}` : ''}`;
 }
 
+const PART_KEY = 'dune-part';
+const PART_PREF_KEY = 'dune-part-preference-set';
+
 export function getStoredPart() {
-  try { return normalizePart(localStorage.getItem('dune-part') || 'all'); } catch { return 'all'; }
+  try { return normalizePart(localStorage.getItem(PART_KEY) || 'all'); } catch { return 'all'; }
+}
+
+export function hasPartPreference() {
+  try { return localStorage.getItem(PART_PREF_KEY) === '1'; } catch { return false; }
 }
 
 export function setStoredPart(part) {
-  try { localStorage.setItem('dune-part', normalizePart(part)); } catch {}
+  try {
+    localStorage.setItem(PART_KEY, normalizePart(part));
+    localStorage.setItem(PART_PREF_KEY, '1');
+  } catch {}
 }
 
 export function navigate(section, entity = null, extra = {}) {

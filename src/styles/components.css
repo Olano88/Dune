@@ -426,3 +426,47 @@ dialog::backdrop { background: rgba(4,5,5,.78); backdrop-filter: blur(7px); }
 .chapter-details[open] > summary { border-bottom: 1px solid var(--line); }
 .chapter-details .chapter-flow { margin: 0; border: 0; border-bottom: 1px solid var(--line); }
 .chapter-details .chapter__footer { padding: 20px; margin-top: 0; }
+
+/* Route guide */
+.route-guide { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin: 8px 0 18px; padding: 12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.route-guide__label { color: var(--gold); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; white-space:nowrap; }
+.route-guide__steps { display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; list-style:none; padding:0; margin:0; }
+.route-guide__steps li { display:flex; align-items:center; gap:10px; }
+.route-guide__steps a { color: var(--sand-4); font-size: 10px; letter-spacing:.04em; padding:6px 0; border-bottom:1px solid transparent; }
+.route-guide__steps a:hover { color: var(--sand-1); }
+.route-guide__steps li.is-current a { color: var(--gold-light); border-bottom-color: var(--gold-dark); }
+.route-guide__sep { color: var(--gold-dark); font-size: 10px; }
+
+/* Term tooltip */
+.term-tip { position:relative; display:inline; color: var(--gold-light); border-bottom:1px dotted rgba(196,154,96,.55); cursor:help; font:inherit; padding:0; }
+.term-tip__bubble { position:absolute; left:50%; bottom: calc(100% + 10px); transform:translateX(-50%) translateY(4px); width:min(280px, 70vw); padding:10px 12px; background:#141613; border:1px solid var(--line-strong); color: var(--sand-3); font-size:10px; line-height:1.7; box-shadow: var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:30; text-align:left; }
+.term-tip:hover .term-tip__bubble, .term-tip:focus-visible .term-tip__bubble, .term-tip.is-open .term-tip__bubble { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+
+/* Revelation tag */
+.revelation-tag { display:inline-flex; align-items:center; margin-left:8px; padding:3px 8px; border:1px solid rgba(162,146,174,.35); color:#d8cae2; background:rgba(162,146,174,.1); font-size:7px; letter-spacing:.08em; text-transform:uppercase; vertical-align:middle; white-space:nowrap; }
+
+/* Spoiler prompt */
+.spoiler-notice__body { display:flex; flex-direction:column; gap:10px; }
+.spoiler-notice__prompt { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-top:10px; border-top:1px solid rgba(196,154,96,.18); }
+.spoiler-notice__prompt p { font-size:10px; color: var(--sand-3); }
+.spoiler-notice__actions { display:flex; gap:8px; flex-wrap:wrap; }
+.button--small { min-height:34px; padding:8px 12px; font-size:8px; }
+
+/* Page index fab / sheet (mobile) */
+.page-index-fab { display:none; position:fixed; right:16px; bottom:18px; z-index:90; align-items:center; gap:10px; min-height:46px; padding:10px 16px; border:1px solid var(--gold-dark); background: rgba(12,13,12,.94); color: var(--gold-light); font-size:9px; letter-spacing:.08em; text-transform:uppercase; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+.page-index-fab .icon { width:16px; height:16px; }
+.page-index-sheet { position:fixed; inset:0; z-index:120; display:grid; align-items:end; background: rgba(8,9,8,.45); }
+.page-index-sheet[hidden] { display:none !important; }
+.page-index-sheet__inner { background: #111210; border-top:1px solid var(--line-strong); padding:18px 20px calc(20px + env(safe-area-inset-bottom)); max-height: 70vh; overflow:auto; }
+.page-index-sheet__header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.page-index-sheet__header strong { color: var(--sand-1); font-family: var(--font-display); font-size:28px; font-weight:500; }
+.page-index-sheet__links { display:grid; gap:4px; }
+.page-index-sheet__links a { display:block; padding:12px 0; color: var(--sand-2); font-size:13px; border-bottom:1px solid var(--line); }
+.page-index-sheet__links a:last-child { border-bottom:0; }
+.page-index__title { display:inline-flex; align-items:center; gap:10px; }
+.page-index__title .icon { width:14px; height:14px; color: var(--gold); }
+
+/* Better focus / touch targets */
+.part-switch__button, .filter-chips button, .timeline-stages button, .network-toolbar select, .comparison__controls select, .library-search input, .icon-button, .search-trigger, .menu-trigger, .back-top { min-height:44px; }
+.filter-chips button, .timeline-stages button { padding-block:10px; }
+.part-switch__button:focus-visible, .page-index-fab:focus-visible, .term-tip:focus-visible, .chapter-details summary:focus-visible { outline:2px solid var(--gold-light); outline-offset:3px; }

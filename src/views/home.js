@@ -1,7 +1,7 @@
 ﻿import { characters, concepts, events, factions, sections, filterByPart } from '../data/index.js';
-import { entityButton, icon, sectionHeading, renderSpoilerNotice } from '../utils/dom.js';
+import { entityButton, icon, sectionHeading, renderSpoilerNotice, routeGuide } from '../utils/dom.js';
 
-export function renderHome(container, { part = 'all' } = {}) {
+export function renderHome(container, { part = 'all', showPartPrompt = false } = {}) {
   const routes = sections.filter((section) => !['inicio'].includes(section.id));
   const visibleEvents = filterByPart(events, part);
   const visibleCharacters = filterByPart(characters, part);
@@ -19,13 +19,14 @@ export function renderHome(container, { part = 'all' } = {}) {
           <button class="button button--primary" data-goto-route="historia">Empezar por la historia ${icon('arrow')}</button>
           <button class="button button--ghost" data-goto-route="cronologia">Ver causa y efecto ${icon('timeline')}</button>
         </div>
-        ${renderSpoilerNotice(part)}
+        ${renderSpoilerNotice(part, { showPartPrompt })}
       </div>
       <div class="home-hero__coordinates" aria-hidden="true"><span>ARRAKIS</span><span>ARCHIVO NARRATIVO · PARTE UNO Y DOS</span></div>
       <div class="scroll-cue" aria-hidden="true"><span></span>DESCIENDE PARA EXPLORAR</div>
     </section>
 
     <section class="start-here page-shell section-space" id="empieza-aqui">
+      ${routeGuide('inicio')}
       ${sectionHeading('00', 'Empieza aquí', 'Elige una ruta de lectura', 'No hace falta verlo todo de golpe. Estas rutas te dicen por dónde entrar según tu tiempo.')}
       <div class="start-paths" data-reveal>
         <button class="start-path" data-goto-route="historia">

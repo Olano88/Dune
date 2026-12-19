@@ -475,3 +475,19 @@
   .start-path strong { font-size: 30px; }
   .spoiler-notice { padding: 12px 14px; }
 }
+
+@media (max-width: 800px) {
+  .route-guide { gap:10px; }
+  .route-guide__steps { gap:6px 8px; }
+  .page-index-fab { display:inline-flex; }
+  .page-index { display:none; }
+  .spoiler-notice__prompt { flex-direction:column; align-items:flex-start; }
+}
+@media (max-width: 640px) {
+  .route-guide__steps a { font-size:9px; }
+  .term-tip__bubble { left:0; transform:translateY(4px); }
+  .term-tip:hover .term-tip__bubble, .term-tip:focus-visible .term-tip__bubble, .term-tip.is-open .term-tip__bubble { transform:translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-tip__bubble, .part-switch__button, .page-index-fab { transition: none !important; }
+}

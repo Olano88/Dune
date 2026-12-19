@@ -19,7 +19,7 @@ export function createSearch(dialog, { onSelect, getPart = () => 'all' }) {
         <span class="search-result__type">${entityTypes[item.type].label}<small>${partLabel(item)}</small></span>
         <span class="search-result__main"><strong>${item.title}</strong><small>${item.summary}</small></span>
         ${icon('arrow')}
-      </button>`).join('') : `<div class="search-empty"><span aria-hidden="true">◎</span><p>No hay coincidencias para “${escapeHTML(query)}”.</p><small>Prueba con Paul, especia, Fremen, Muad'Dib o Agua de la Vida.</small></div>`;
+      </button>`).join('') : `<div class="search-empty"><span aria-hidden="true">◎</span><p>No hay coincidencias para “${escapeHTML(query)}”.</p><small>Prueba con Paul, especia, Fremen, Muad’Dib o Agua de la Vida.</small></div>`;
   }
 
   function select(index) {
