@@ -466,9 +466,9 @@
   .page-summary { grid-template-columns: 1fr; }
 }
 @media (max-width: 800px) {
-  .header-part-switch { order: 3; width: 100%; }
-  .site-header__inner { flex-wrap: wrap; }
-  .part-switch { width: 100%; }
+  .site-header__inner { flex-wrap: nowrap; }
+  .site-header__actions { margin-left: auto; }
+  .header-part-switch { display: none; }
   .part-switch__button { flex: 1; justify-content: center; }
   .next-step { flex-direction: column; align-items: flex-start; }
 }

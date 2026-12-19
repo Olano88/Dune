@@ -12,7 +12,6 @@ export function renderStory(container, { part = 'all', showPartPrompt = false } 
       'Usa las fichas para entender nombres o conceptos sin salir del hilo principal.'
     ])}
     ${pageIndex(visibleChapters.map((chapter) => [`#chapter-${chapter.id}`, `${chapter.number} · ${chapter.title}`]))}
-    <div class="story-progress" aria-hidden="true"><span id="story-progress-bar"></span></div>
     <div class="story-layout">
       <aside class="chapter-nav" aria-label="Índice de capítulos"><p>Recorrido</p><nav>${visibleChapters.map((chapter, index) => `<button class="${index === 0 ? 'is-active' : ''}" data-chapter-target="${chapter.id}" aria-label="Ir al capítulo ${chapter.number}: ${chapter.title}"><span>${chapter.number}</span><strong>${chapter.title}</strong></button>`).join('')}</nav><div class="chapter-nav__progress"><span id="chapter-current">${visibleChapters[0]?.number || '01'}</span><span>/ ${String(visibleChapters.length).padStart(2, '0')}</span></div></aside>
       <div class="chapters">
@@ -50,8 +49,6 @@ export function renderStory(container, { part = 'all', showPartPrompt = false } 
     navButtons.forEach((button) => { const active = button.dataset.chapterTarget === id; button.classList.toggle('is-active', active); if (active) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current'); });
     const current = container.querySelector('#chapter-current');
     if (current) current.textContent = visibleChapters[index]?.number || String(index + 1).padStart(2, '0');
-    const bar = container.querySelector('#story-progress-bar');
-    if (bar && visibleChapters.length) bar.style.transform = `scaleX(${(index + 1) / visibleChapters.length})`;
   }, { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.1, 0.3] });
   container.querySelectorAll('[data-chapter]').forEach((chapter) => observer.observe(chapter));
   return () => { observer.disconnect(); container.removeEventListener('click', clickHandler); };

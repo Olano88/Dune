@@ -199,8 +199,6 @@ dialog::backdrop { background: rgba(4,5,5,.78); backdrop-filter: blur(7px); }
 .convergence__result strong { font-size: 33px; }
 .convergence__result .icon { margin-top: 25px; color: var(--gold); }
 /* Story */
-.story-progress { position: sticky; z-index: 20; top: var(--header-height); height: 2px; margin-top: 40px; background: var(--line); }
-.story-progress span { display: block; width: 100%; height: 100%; background: var(--gold); transform: scaleX(.125); transform-origin: left; transition: transform .4s; }
 .story-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 70px; padding-top: 50px; }
 .chapter-nav { position: sticky; top: calc(var(--header-height) + 35px); align-self: start; max-height: calc(100vh - var(--header-height) - 60px); }
 .chapter-nav > p { margin-bottom: 15px; color: var(--gold-dark); font-size: 8px; text-transform: uppercase; letter-spacing: .15em; }

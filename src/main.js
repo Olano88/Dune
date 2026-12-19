@@ -35,7 +35,9 @@ app.innerHTML = `
     <div class="site-header__inner">
       <button class="brand" data-goto-route="inicio" aria-label="Dune, volver al inicio"><span class="brand__sigil" aria-hidden="true">◈</span><span class="brand__name">DUNE</span><span class="brand__division">/</span><span class="brand__descriptor">EXPLORADOR<br>VISUAL · 2021-2024</span></button>
       <nav class="main-nav" id="main-navigation" aria-label="Navegación principal">${sections.filter((section) => section.id !== 'inicio').map((section) => `<a href="#/${section.id}" data-nav-section="${section.id}"><span>${section.index}</span>${section.label}</a>`).join('')}</nav>
-      <div class="site-header__actions"><div class="header-part-switch" id="header-part-switch"></div><button class="search-trigger" data-open-search aria-label="Buscar en el archivo">${icon('search')}<span>Buscar</span><kbd>Ctrl K</kbd></button><button class="menu-trigger" aria-label="Abrir menú" aria-controls="main-navigation" aria-expanded="false">${icon('menu')}</button></div>
+      <div class="header-part-switch" id="header-part-switch"></div>
+      <div class="site-header__actions"><button class="search-trigger" data-open-search aria-label="Buscar en el archivo">${icon('search')}<span>Buscar</span><kbd>Ctrl K</kbd></button></div>
+      <button class="menu-trigger" aria-label="Abrir menú" aria-controls="main-navigation" aria-expanded="false">${icon('menu')}</button>
     </div>
     <div class="site-header__progress"><span></span></div>
   </header>
