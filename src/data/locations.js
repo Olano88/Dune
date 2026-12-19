@@ -1,6 +1,6 @@
 ﻿export const locations = [
   { id: 'caladan',
-    part: 'part1', name: 'Caladan', type: 'planeta', summary: 'Mundo oceánico y hogar ancestral de los Atreides.', detail: 'Su mar, su lluvia y su verdor contrastan con Arrakis. Dejar Caladan significa abandonar una base segura y conocida.', image: '/images/caladan.svg', status: 'film' },
+    part: 'part1', name: 'Caladan', type: 'planeta', summary: 'Mundo oceánico y hogar ancestral de los Atreides.', detail: 'Su mar, su lluvia y su verdor contrastan con Arrakis. Dejar Caladan significa abandonar una base segura y conocida.', image: '/Dune/images/caladan.svg', status: 'film' },
   { id: 'arrakeen',
     part: 'part1', name: 'Arrakeen', type: 'arrakis', x: 37, y: 34, summary: 'Ciudad fortificada desde la que se administra Arrakis.', detail: 'La residencia Atreides, sus escudos y sus defensas concentran el poder político. La traición de Yueh convierte esa fortaleza en una trampa.', status: 'film' },
   { id: 'spice-fields',

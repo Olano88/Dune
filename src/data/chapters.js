@@ -1,7 +1,7 @@
 export const chapters = [
   {
     id: 'heredero',
-    part: 'part1', number: 'I', title: 'El heredero de dos educaciones', subtitle: 'Paul antes de Arrakis', image: '/images/caladan.svg', events: ['imperial-decree', 'paul-training', 'gom-jabbar'], concepts: ['visions', 'voice', 'kwisatz-haderach'],
+    part: 'part1', number: 'I', title: 'El heredero de dos educaciones', subtitle: 'Paul antes de Arrakis', image: '/Dune/images/caladan.svg', events: ['imperial-decree', 'paul-training', 'gom-jabbar'], concepts: ['visions', 'voice', 'kwisatz-haderach'],
     intro: 'Paul no comienza como un mesías, sino como un hijo al que varias instituciones preparan para funciones distintas.',
     paragraphs: [
       'En Caladan, Leto le enseña una idea de liderazgo basada en la responsabilidad y el afecto. Gurney y Duncan lo entrenan para defenderse; Jessica le transmite disciplinas Bene Gesserit que ni siquiera los miembros de su propia Casa comprenden por completo. Paul domina fragmentos de todos esos lenguajes, pero todavía no sabe cómo integrarlos.',
@@ -17,7 +17,7 @@ export const chapters = [
   },
   {
     id: 'llegada',
-    part: 'part1', number: 'II', title: 'Una bienvenida escrita por otros', subtitle: 'Los primeros días en Arrakeen', image: '/images/arrakis-hero.svg', events: ['arrival-arrakis', 'mapes-crysknife', 'hunter-seeker'], concepts: ['lisan-al-gaib', 'crysknife', 'ecology'],
+    part: 'part1', number: 'II', title: 'Una bienvenida escrita por otros', subtitle: 'Los primeros días en Arrakeen', image: '/Dune/images/arrakis-hero.svg', events: ['arrival-arrakis', 'mapes-crysknife', 'hunter-seeker'], concepts: ['lisan-al-gaib', 'crysknife', 'ecology'],
     intro: 'Arrakis recibe a los Atreides con una mezcla de expectación religiosa, infraestructura saboteada y amenazas internas.',
     paragraphs: [
       'Los gritos de Lisan al-Gaib parecen una adhesión espontánea, pero Jessica conoce su origen: las Bene Gesserit sembraron creencias protectoras en distintos mundos. Para los Fremen creyentes, pequeños gestos de madre e hijo adquieren un significado extraordinario. Para Paul, esa interpretación llega antes de que pueda ofrecer una identidad propia.',
@@ -32,7 +32,7 @@ export const chapters = [
   },
   {
     id: 'intriga',
-    part: 'part1', number: 'III', title: 'La conspiración imperial', subtitle: 'Por qué el Emperador necesita a los Harkonnen', image: '/images/sandworm.svg', events: ['harkonnen-bargain', 'stilgar-parley'], concepts: ['sardaukar', 'spice', 'bene-gesserit'],
+    part: 'part1', number: 'III', title: 'La conspiración imperial', subtitle: 'Por qué el Emperador necesita a los Harkonnen', image: '/Dune/images/sandworm.svg', events: ['harkonnen-bargain', 'stilgar-parley'], concepts: ['sardaukar', 'spice', 'bene-gesserit'],
     intro: 'El ataque a los Atreides no es solo una venganza: es una operación de equilibrio imperial.',
     paragraphs: [
       'Leto inspira una lealtad que el Emperador no puede controlar con facilidad. Entregarle Arrakis lo coloca en una posición aparentemente poderosa, pero también lo expone a un enemigo que conoce el territorio, las instalaciones y el valor económico de cada día de producción.',
@@ -48,7 +48,7 @@ export const chapters = [
   },
   {
     id: 'desierto-poder',
-    part: 'part1', number: 'IV', title: 'El poder del desierto', subtitle: 'La apuesta de Leto y la lección del gusano', image: '/images/sandworm.svg', events: ['stilgar-parley', 'spice-rescue'], concepts: ['fremen', 'sandworms', 'spice', 'stillsuits'],
+    part: 'part1', number: 'IV', title: 'El poder del desierto', subtitle: 'La apuesta de Leto y la lección del gusano', image: '/Dune/images/sandworm.svg', events: ['stilgar-parley', 'spice-rescue'], concepts: ['fremen', 'sandworms', 'spice', 'stillsuits'],
     intro: 'Leto intenta construir su supervivencia sobre una alianza local, no únicamente sobre el monopolio económico.',
     paragraphs: [
       'Duncan descubre que los Fremen son más numerosos y capaces de lo que sugieren los informes Harkonnen. Stilgar no ofrece sumisión, pero la conversación con Leto establece respeto. El duque entiende que una administración sostenible necesita a quienes conocen Arrakis.',
@@ -64,7 +64,7 @@ export const chapters = [
   },
   {
     id: 'caida',
-    part: 'part1', number: 'V', title: 'La noche de la traición', subtitle: 'Por qué caen los Atreides', image: '/images/arrakis-hero.svg', events: ['atreides-fall', 'leto-last-blow'], concepts: ['shields', 'sardaukar', 'spice'],
+    part: 'part1', number: 'V', title: 'La noche de la traición', subtitle: 'Por qué caen los Atreides', image: '/Dune/images/arrakis-hero.svg', events: ['atreides-fall', 'leto-last-blow'], concepts: ['shields', 'sardaukar', 'spice'],
     intro: 'La fortaleza Atreides cae porque la presión exterior coincide con una fractura íntima.',
     paragraphs: [
       'Los Harkonnen retienen a Wanna, la esposa de Yueh. Esa coacción rompe la seguridad que su condición de médico Suk parecía garantizar. Yueh desactiva los escudos e inmoviliza a Leto, pero no se limita a obedecer: deja equipo para Paul y Jessica e instala en el duque una cápsula destinada a matar al Barón.',
@@ -80,7 +80,7 @@ export const chapters = [
   },
   {
     id: 'huida',
-    part: 'part1', number: 'VI', title: 'Madre e hijo contra el desierto', subtitle: 'La Voz, la especia y el miedo al futuro', image: '/images/paul-journey.svg', events: ['voice-escape', 'tent-visions'], concepts: ['voice', 'visions', 'stillsuits', 'kwisatz-haderach'],
+    part: 'part1', number: 'VI', title: 'Madre e hijo contra el desierto', subtitle: 'La Voz, la especia y el miedo al futuro', image: '/Dune/images/paul-journey.svg', events: ['voice-escape', 'tent-visions'], concepts: ['voice', 'visions', 'stillsuits', 'kwisatz-haderach'],
     intro: 'Fuera de la residencia, los títulos desaparecen y solo quedan las capacidades aprendidas.',
     paragraphs: [
       'Paul logra usar la Voz en el ornitóptero y libera a Jessica de la mordaza. Juntos invierten la relación de poder con sus captores. Es la primera vez que sus disciplinas separadas funcionan como una sola estrategia de supervivencia.',
@@ -96,7 +96,7 @@ export const chapters = [
   },
   {
     id: 'perdidas',
-    part: 'part1', number: 'VII', title: 'El último refugio', subtitle: 'Duncan, Kynes y el fin de la antigua vida', image: '/images/sandworm.svg', events: ['ecology-station', 'duncan-last-stand', 'kynes-sacrifice', 'coriolis-storm'], concepts: ['ecology', 'sardaukar', 'visions', 'sandworms'],
+    part: 'part1', number: 'VII', title: 'El último refugio', subtitle: 'Duncan, Kynes y el fin de la antigua vida', image: '/Dune/images/sandworm.svg', events: ['ecology-station', 'duncan-last-stand', 'kynes-sacrifice', 'coriolis-storm'], concepts: ['ecology', 'sardaukar', 'visions', 'sandworms'],
     intro: 'La estación ecológica ofrece una última posibilidad política y la convierte en una sucesión de despedidas.',
     paragraphs: [
       'Kynes muestra un Arrakis pensado para generaciones futuras, no para balances trimestrales de extracción. Paul todavía imagina una solución de Gran Casa: denunciar la participación imperial y negociar una unión matrimonial. El asalto Sardaukar impide comprobar si esa estrategia habría funcionado.',
@@ -112,7 +112,7 @@ export const chapters = [
   },
   {
     id: 'fremen-final',
-    part: 'part1', number: 'VIII', title: 'El umbral Fremen', subtitle: 'Jamis, Chani y la elección de quedarse', image: '/images/paul-journey.svg', events: ['fremen-encounter', 'jamis-duel'], concepts: ['fremen', 'crysknife', 'visions', 'lisan-al-gaib'],
+    part: 'part1', number: 'VIII', title: 'El umbral Fremen', subtitle: 'Jamis, Chani y la elección de quedarse', image: '/Dune/images/paul-journey.svg', events: ['fremen-encounter', 'jamis-duel'], concepts: ['fremen', 'crysknife', 'visions', 'lisan-al-gaib'],
     intro: 'El final no corona a Paul: lo somete a una comunidad con normas, desacuerdos y criterios propios.',
     paragraphs: [
       'Stilgar protege a los recién llegados por lo que han demostrado y por lo que podrían representar. Jamis se opone; Chani no cree que Paul sea el Lisan al-Gaib. La comunidad no habla con una sola voz. Jessica consigue respeto al vencer a Stilgar, mientras Paul demuestra que puede defenderse al reducir a Jamis.',
@@ -128,7 +128,7 @@ export const chapters = [
   },
   {
     id: 'muad-dib',
-    part: 'part2', number: 'IX', title: "Muad'Dib entre los Fremen", subtitle: 'El desierto se convierte en hogar', image: '/images/arrakis-hero.svg', events: ['spice-harvest-ambush', 'life-in-sietch'], concepts: ['fremen', 'spice', 'water'],
+    part: 'part2', number: 'IX', title: "Muad'Dib entre los Fremen", subtitle: 'El desierto se convierte en hogar', image: '/Dune/images/arrakis-hero.svg', events: ['spice-harvest-ambush', 'life-in-sietch'], concepts: ['fremen', 'spice', 'water'],
     intro: 'La supervivencia deja de ser suficiente: Paul empieza a vivir como Fremen y a luchar junto a ellos.',
     paragraphs: [
       'En Parte Dos, Paul y Jessica ya no son fugitivos aislados. Se integran en Sietch Tabr y aprenden la vida diaria del desierto: conservar agua, moverse por la arena y confiar en la comunidad. Chani deja de ser solo una visi?n y se convierte en una persona concreta que entrena a Paul y comparte con ?l la guerra contra los Harkonnen.',
@@ -142,7 +142,7 @@ export const chapters = [
   },
   {
     id: 'profecia-y-poder',
-    part: 'part2', number: 'X', title: 'La profec?a se vuelve poder', subtitle: 'Fe, pol?tica y una elecci?n peligrosa', image: '/images/paul-journey.svg', events: ['water-of-life', 'south-awakening', 'feyd-introduction'], concepts: ['water-of-life', 'lisan-al-gaib', 'bene-gesserit', 'visions'],
+    part: 'part2', number: 'X', title: 'La profec?a se vuelve poder', subtitle: 'Fe, pol?tica y una elecci?n peligrosa', image: '/Dune/images/paul-journey.svg', events: ['water-of-life', 'south-awakening', 'feyd-introduction'], concepts: ['water-of-life', 'lisan-al-gaib', 'bene-gesserit', 'visions'],
     intro: 'Paul teme la guerra santa, pero el camino al poder pasa por aceptar la fe que lo rodea.',
     paragraphs: [
       'Jessica bebe el Agua de la Vida y se convierte en Reverenda Madre. El ritual la une al pasado de las mujeres Fremen y tambi?n refuerza la narrativa mesi?nica alrededor de su hijo. Es una victoria espiritual con consecuencias pol?ticas: la fe puede movilizar ej?rcitos.',
@@ -156,7 +156,7 @@ export const chapters = [
   },
   {
     id: 'caida-del-imperio',
-    part: 'part2', number: 'XI', title: 'La ca?da del Imperio en Arrakis', subtitle: 'Venganza, trono y guerra abierta', image: '/images/sandworm.svg', events: ['attack-on-arrakeen', 'final-duel'], concepts: ['sandworms', 'spice', 'lisan-al-gaib'],
+    part: 'part2', number: 'XI', title: 'La ca?da del Imperio en Arrakis', subtitle: 'Venganza, trono y guerra abierta', image: '/Dune/images/sandworm.svg', events: ['attack-on-arrakeen', 'final-duel'], concepts: ['sandworms', 'spice', 'lisan-al-gaib'],
     intro: 'La guerra deja de ser oculta. Paul lleva a los Fremen a Arrakeen y enfrenta al Emperador.',
     paragraphs: [
       'La ofensiva final combina poder Fremen y s?mbolo pol?tico. Paul monta gusanos, rompe las defensas y lleva la lucha al coraz?n de Arrakeen. La ca?da de los Harkonnen no es solo venganza por la Casa Atreides: es el colapso del orden que permiti? la traici?n original.',

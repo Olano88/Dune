@@ -35,7 +35,7 @@ export function renderUniverse(container, { onSelect }) {
     <section class="world-comparison section-space">
       ${sectionHeading('01.3', 'Dos mundos, dos identidades', 'Del agua al desierto', 'El contraste visual entre Caladan y Arrakis acompaña el cambio vital de Paul.')}
       <div class="world-viewer" data-reveal>
-        <div class="world-viewer__image"><img id="world-image" src="/images/caladan.svg" alt="Ilustración original de los acantilados y el mar de Caladan" /><span class="world-viewer__label">REPRESENTACIÓN ARTÍSTICA ORIGINAL</span></div>
+        <div class="world-viewer__image"><img id="world-image" src="/Dune/images/caladan.svg" alt="Ilustración original de los acantilados y el mar de Caladan" /><span class="world-viewer__label">REPRESENTACIÓN ARTÍSTICA ORIGINAL</span></div>
         <div class="world-viewer__content"><div class="segmented-control" role="tablist" aria-label="Comparar mundos"><button class="is-active" data-world="caladan" role="tab" aria-selected="true">Caladan</button><button data-world="arrakis" role="tab" aria-selected="false">Arrakis</button></div><div id="world-copy" aria-live="polite"></div><div class="world-contrast"><span>AGUA</span><div><i></i><i></i><i></i><i></i><i></i></div><span>ARENA</span></div></div>
       </div>
     </section>
@@ -51,8 +51,8 @@ export function renderUniverse(container, { onSelect }) {
   const spice = createSpiceCycle(container.querySelector('#spice-cycle'));
   const map = createArrakisMap(container.querySelector('#arrakis-map'));
   const worlds = {
-    caladan: { title: 'Caladan', subtitle: 'Hogar de los Atreides', text: 'Océanos, lluvia y una estructura de poder arraigada. Para Paul representa la infancia, la familia y una identidad todavía protegida.', image: '/images/caladan.svg', alt: 'Ilustración original de los acantilados y el mar de Caladan', facts: [['Entorno', 'Océanico y húmedo'], ['Función narrativa', 'El hogar que debe abandonar'], ['Poder', 'Tradición y lealtad Atreides']] },
-    arrakis: { title: 'Arrakis', subtitle: 'El centro del conflicto', text: 'Arena, calor y especia. Su entorno exige conocimientos Fremen y deshace la seguridad de las estructuras forasteras.', image: '/images/arrakis-hero.svg', alt: 'Ilustración original de las dunas y el sol de Arrakis', facts: [['Entorno', 'Desértico y extremo'], ['Función narrativa', 'Prueba y transformación'], ['Poder', 'Especia, ecología y Fremen']] },
+    caladan: { title: 'Caladan', subtitle: 'Hogar de los Atreides', text: 'Océanos, lluvia y una estructura de poder arraigada. Para Paul representa la infancia, la familia y una identidad todavía protegida.', image: '/Dune/images/caladan.svg', alt: 'Ilustración original de los acantilados y el mar de Caladan', facts: [['Entorno', 'Océanico y húmedo'], ['Función narrativa', 'El hogar que debe abandonar'], ['Poder', 'Tradición y lealtad Atreides']] },
+    arrakis: { title: 'Arrakis', subtitle: 'El centro del conflicto', text: 'Arena, calor y especia. Su entorno exige conocimientos Fremen y deshace la seguridad de las estructuras forasteras.', image: '/Dune/images/arrakis-hero.svg', alt: 'Ilustración original de las dunas y el sol de Arrakis', facts: [['Entorno', 'Desértico y extremo'], ['Función narrativa', 'Prueba y transformación'], ['Poder', 'Especia, ecología y Fremen']] },
   };
   const copy = container.querySelector('#world-copy');
   function selectWorld(id) {

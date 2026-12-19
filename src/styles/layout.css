@@ -52,7 +52,7 @@ main { min-height: 80vh; }
 .interpretation-note .source-badge { flex: 0 0 auto; }
 /* Home */
 .home-hero { position: relative; height: max(740px, 100svh); min-height: 680px; display: flex; align-items: center; overflow: hidden; background: #0b0b0c; }
-.home-hero__backdrop { position: absolute; inset: 0; background: url('/images/arrakis-hero.svg') center/cover no-repeat; transform: scale(1.02); animation: hero-breathe 18s ease-out both; }
+.home-hero__backdrop { position: absolute; inset: 0; background: url('/Dune/images/arrakis-hero.svg') center/cover no-repeat; transform: scale(1.02); animation: hero-breathe 18s ease-out both; }
 @keyframes hero-breathe { from { transform: scale(1.08); } to { transform: scale(1.02); } }
 .home-hero__backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,6,7,.42), transparent 65%), linear-gradient(0deg, var(--ink-1), transparent 26%); }
 .home-hero__grain { position: absolute; inset: 0; background: radial-gradient(circle at 70% 45%, transparent 0 20%, rgba(0,0,0,.1) 65%); }
@@ -105,7 +105,7 @@ main { min-height: 80vh; }
 .feature-entity h3 { margin-top: 14px; font-size: 38px; }
 .feature-entity p { margin-block: 18px 28px; color: var(--sand-3); font-size: 12px; }
 .feature-entity .entity-link, .feature-entity .button { margin-top: auto; }
-.feature-entity--paul { background: url('/images/paul-journey.svg') 62% center/cover; }
+.feature-entity--paul { background: url('/Dune/images/paul-journey.svg') 62% center/cover; }
 .feature-entity--paul::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,13,12,.95) 10%, rgba(12,13,12,.52) 65%, rgba(12,13,12,.2)); }
 .feature-entity--paul > div { position: relative; z-index: 1; max-width: 390px; height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
 .feature-entity__glyph { color: var(--gold); font-size: 52px; line-height: 1; }
