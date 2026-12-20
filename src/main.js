@@ -11,19 +11,22 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
 import './styles/visualizations.css';
+import './styles/quiz.css';
 import './styles/responsive.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createDetailPanel } from './components/detail-panel.js';
 import { createSearch } from './components/search.js';
-import { entityTypes, sections, normalizePart } from './data/index.js';
+import { entityTypes, getEntity, matchesPart, sections, normalizePart } from './data/index.js';
 import { navigate, parseRoute, getStoredPart, hasPartPreference, setStoredPart, routeHash } from './router.js';
 import { icon, renderPartSelector } from './utils/dom.js';
+import { renderCharacters } from './views/characters.js';
 import { renderConcepts } from './views/concepts.js';
 import { renderFactions } from './views/factions.js';
 import { renderHome } from './views/home.js';
 import { renderPaul } from './views/paul.js';
 import { renderStory } from './views/story.js';
+import { renderQuiz } from './views/quiz.js';
 import { renderTimeline } from './views/timeline.js';
 import { renderUniverse } from './views/universe.js';
 
@@ -34,7 +37,7 @@ app.innerHTML = `
   <header class="site-header">
     <div class="site-header__inner">
       <button class="brand" data-goto-route="inicio" aria-label="Dune, volver al inicio"><span class="brand__sigil" aria-hidden="true">◈</span><span class="brand__name">DUNE</span><span class="brand__division">/</span><span class="brand__descriptor">EXPLORADOR<br>VISUAL · 2021-2024</span></button>
-      <nav class="main-nav" id="main-navigation" aria-label="Navegación principal">${sections.filter((section) => section.id !== 'inicio').map((section) => `<a href="#/${section.id}" data-nav-section="${section.id}"><span>${section.index}</span>${section.label}</a>`).join('')}</nav>
+      <nav class="main-nav" id="main-navigation" aria-label="Navegación principal"><div class="menu-part-switch" id="menu-part-switch"></div>${sections.filter((section) => section.id !== 'inicio').map((section) => `<a href="#/${section.id}" data-nav-section="${section.id}"><span>${section.index}</span>${section.label}</a>`).join('')}</nav>
       <div class="header-part-switch" id="header-part-switch"></div>
       <div class="site-header__actions"><button class="search-trigger" data-open-search aria-label="Buscar en el archivo">${icon('search')}<span>Buscar</span><kbd>Ctrl K</kbd></button></div>
       <button class="menu-trigger" aria-label="Abrir menú" aria-controls="main-navigation" aria-expanded="false">${icon('menu')}</button>
@@ -51,17 +54,17 @@ app.innerHTML = `
 const main = document.querySelector('#main-content');
 const entityDialog = document.querySelector('.entity-dialog');
 const searchDialog = document.querySelector('.search-dialog');
-const renderers = { inicio: renderHome, universo: renderUniverse, facciones: renderFactions, cronologia: renderTimeline, historia: renderStory, conceptos: renderConcepts, paul: renderPaul };
+const renderers = { inicio: renderHome, universo: renderUniverse, facciones: renderFactions, personajes: renderCharacters, cronologia: renderTimeline, historia: renderStory, conceptos: renderConcepts, paul: renderPaul, test: renderQuiz };
 let currentSection = null;
 let currentPart = getStoredPart();
 let cleanupView = () => {};
 let animationContext = null;
-let pendingAnchor = null;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function syncPartSelector() {
-  const host = document.querySelector('#header-part-switch');
-  host.innerHTML = renderPartSelector(currentPart, { compact: true });
+  const selector = renderPartSelector(currentPart, { compact: true });
+  document.querySelector('#header-part-switch').innerHTML = selector;
+  document.querySelector('#menu-part-switch').innerHTML = `<p>Película</p>${selector}`;
 }
 
 function setPart(part, { rerender = true } = {}) {
@@ -77,10 +80,26 @@ function setPart(part, { rerender = true } = {}) {
 }
 
 function openEntity(type, id) {
-  if (!entityTypes[type] || !entityTypes[type].map.has(id)) return;
+  if (!canOpenEntity({ type, id })) return;
   const route = parseRoute();
-  if (route.entity?.type === type && route.entity?.id === id) detailPanel.open(type, id);
-  else navigate(currentSection || 'inicio', { type, id }, { part: currentPart });
+  if (route.entity?.type === type && route.entity?.id === id) detailPanel.open(type, id, currentPart);
+  else navigate(currentSection || 'inicio', { type, id }, { part: currentPart, ancla: route.anchor });
+}
+
+function canOpenEntity({ type, id }) {
+  const item = getEntity(type, id);
+  return item && matchesPart(item, currentPart);
+}
+
+function scrollToAnchor(anchor, behavior = 'auto') {
+  const target = document.getElementById(anchor);
+  if (target && main.contains(target)) target.scrollIntoView({ behavior, block: 'start' });
+}
+
+function selectAnchor(anchor) {
+  closePageIndexSheet();
+  history.replaceState(null, '', routeHash(currentSection, null, { part: currentPart, ancla: anchor }));
+  scrollToAnchor(anchor, reducedMotion.matches ? 'auto' : 'smooth');
 }
 
 const menuTrigger = document.querySelector('.menu-trigger');
@@ -107,12 +126,16 @@ function openMobileMenu() {
   document.body.classList.add('menu-open');
   main.inert = true;
   document.querySelector('.site-footer').inert = true;
-  mainNav.querySelector('a')?.focus();
+  mainNav.scrollTop = 0;
+  mainNav.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 
 const detailPanel = createDetailPanel(entityDialog, {
-  onClose() { if (parseRoute().entity) navigate(currentSection || 'inicio', null, { part: currentPart }); },
-  onGoSection(section, anchor) { pendingAnchor = anchor; navigate(section, null, { part: currentPart }); },
+  onClose() {
+    const route = parseRoute();
+    if (route.entity) navigate(route.section, null, { part: currentPart, ancla: route.anchor });
+  },
+  onGoSection(section, anchor) { navigate(section, null, { part: currentPart, ancla: anchor }); },
 });
 const search = createSearch(searchDialog, {
   getPart: () => currentPart,
@@ -143,7 +166,7 @@ function renderSection(force = false) {
   currentSection = route.section;
   main.innerHTML = '';
   main.dataset.section = currentSection;
-  cleanupView = renderers[currentSection](main, { onSelect: openEntity, part: currentPart, setPart, showPartPrompt: !hasPartPreference() }) || (() => {});
+  cleanupView = renderers[currentSection](main, { onSelect: openEntity, part: currentPart, selectAnchor, showPartPrompt: !hasPartPreference() }) || (() => {});
   const section = sections.find((item) => item.id === currentSection);
   document.title = `${section.id === 'inicio' ? 'DUNE — Explorador visual' : `${section.label} — DUNE · Explorador visual`}`;
   document.querySelectorAll('[data-nav-section]').forEach((link) => {
@@ -154,24 +177,30 @@ function renderSection(force = false) {
   });
   document.querySelector('#mobile-location-index').textContent = section.index;
   document.querySelector('#mobile-location-title').textContent = section.title;
+  main.querySelectorAll('[data-page-index-link]').forEach((link) => {
+    const anchor = link.hash.slice(1);
+    link.dataset.pageIndexLink = anchor;
+    link.href = routeHash(currentSection, null, { part: currentPart, ancla: anchor });
+  });
   closeMobileMenu();
-  if (sectionChanged) window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  if (sectionChanged && !route.anchor) window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   setupAnimations();
-  if (pendingAnchor) {
-    const anchor = pendingAnchor;
-    pendingAnchor = null;
-    requestAnimationFrame(() => document.querySelector(`#${anchor}`)?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' }));
-  }
 }
 
 function handleRoute() {
   const route = parseRoute();
   const nextPart = route.part || getStoredPart();
-  if (nextPart !== currentPart) { currentPart = normalizePart(nextPart); setStoredPart(currentPart); syncPartSelector(); }
-  else syncPartSelector();
-  renderSection(false);
-  if (route.entity) detailPanel.open(route.entity.type, route.entity.id);
-  else if (entityDialog.open) detailPanel.close();
+  const partChanged = nextPart !== currentPart;
+  if (partChanged) { currentPart = normalizePart(nextPart); setStoredPart(currentPart); }
+  syncPartSelector();
+  renderSection(partChanged);
+  if (route.entity && canOpenEntity(route.entity)) {
+    detailPanel.open(route.entity.type, route.entity.id, currentPart);
+  } else {
+    if (route.entity) history.replaceState(null, '', routeHash(route.section, null, { part: currentPart, ancla: route.anchor }));
+    if (entityDialog.open) detailPanel.close();
+    if (route.anchor) requestAnimationFrame(() => scrollToAnchor(route.anchor));
+  }
 }
 
 function closePageIndexSheet() {
@@ -211,18 +240,29 @@ document.addEventListener('click', (event) => {
   closeTermTips();
 
   const partButton = event.target.closest('[data-part-select]');
-  if (partButton) { setPart(partButton.dataset.partSelect); return; }
+  if (partButton) {
+    const part = partButton.dataset.partSelect;
+    const selectorHost = partButton.closest('#header-part-switch, #menu-part-switch, .quiz-scope');
+    if (part === currentPart && hasPartPreference()) {
+      closeMobileMenu({ restoreFocus: true });
+      return;
+    }
+    setPart(part);
+    if (selectorHost?.id === 'menu-part-switch') menuTrigger.focus();
+    else if (selectorHost) {
+      const selector = selectorHost.id ? '#header-part-switch' : '.quiz-scope';
+      document.querySelector(`${selector} [aria-pressed="true"]`)?.focus();
+    }
+    return;
+  }
 
   const pageIndexFab = event.target.closest('[data-page-index-fab]');
   if (pageIndexFab) { openPageIndexSheet(); return; }
   if (event.target.closest('[data-page-index-close]')) { closePageIndexSheet(); document.querySelector('[data-page-index-fab]')?.focus(); return; }
   const indexLink = event.target.closest('[data-page-index-link]');
-  if (indexLink) {
+  if (indexLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
-    const target = document.querySelector(indexLink.getAttribute('href'));
-    closePageIndexSheet();
-    target?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-    history.replaceState(null, '', indexLink.getAttribute('href'));
+    selectAnchor(indexLink.dataset.pageIndexLink);
     return;
   }
   if (event.target.closest('[data-page-index-sheet]') && !event.target.closest('.page-index-sheet__inner')) { closePageIndexSheet(); return; }
@@ -263,5 +303,4 @@ window.addEventListener('scroll', () => {
 reducedMotion.addEventListener('change', setupAnimations);
 desktopNavigation.addEventListener('change', (event) => { if (event.matches) closeMobileMenu(); });
 if (!window.location.hash) window.history.replaceState(null, '', routeHash('inicio', null, { part: currentPart }));
-syncPartSelector();
 handleRoute();

@@ -1,7 +1,7 @@
 ﻿import { chapters, concepts, filterByPart } from '../data/index.js';
 import { entityButton, icon, sectionHeading, sourceBadge, partBadge, renderSpoilerNotice, pageSummary, pageIndex, nextStep, routeGuide, revelationTag, term } from '../utils/dom.js';
 
-export function renderStory(container, { part = 'all', showPartPrompt = false } = {}) {
+export function renderStory(container, { part = 'all', selectAnchor } = {}) {
   const visibleChapters = filterByPart(chapters, part);
   const partLabelText = part === 'part2' ? 'Parte Dos (2024)' : part === 'part1' ? 'Parte Uno (2021)' : 'Parte Uno y Parte Dos';
   container.innerHTML = `<div class="page-shell page-top">
@@ -32,11 +32,9 @@ export function renderStory(container, { part = 'all', showPartPrompt = false } 
 
   const navButtons = [...container.querySelectorAll('.chapter-nav [data-chapter-target]')];
   function scrollToChapter(id) {
-    container.querySelector(`#chapter-${id}`)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    selectAnchor(`chapter-${id}`);
   }
   const clickHandler = (event) => {
-    const indexLink = event.target.closest('[data-page-index-link]');
-    if (indexLink) { event.preventDefault(); container.querySelector(indexLink.getAttribute('href'))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
     const button = event.target.closest('[data-chapter-target]');
     if (button) scrollToChapter(button.dataset.chapterTarget);
   };

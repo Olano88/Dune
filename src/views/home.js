@@ -15,7 +15,7 @@ export function renderHome(container, { part = 'all', showPartPrompt = false } =
         <p class="home-hero__tagline" data-hero-item>Idurre, bi pelikulako atzeapenakin ta lotsa puta gabe.</p>
         <p class="eyebrow hero-eyebrow" data-hero-item>Archivo visual de Denis Villeneuve · 2021-2024</p>
         <h1 class="home-hero__title" data-hero-item><span>DUNE</span><small>Explorador visual</small></h1>
-        <p class="home-hero__intro" data-hero-item>Dos películas. Un planeta. Una lucha por el poder.<br>Sigue la historia, entiende las fuerzas y navega sin perderte.</p>
+        <p class="home-hero__intro" data-hero-item>Dos películas. Un planeta. Una lucha por el poder.<br> Sigue la historia, entiende las fuerzas y navega sin perderte.</p>
         <div class="home-hero__actions" data-hero-item>
           <button class="button button--primary" data-goto-route="historia">Empezar por la historia ${icon('arrow')}</button>
           <button class="button button--ghost" data-goto-route="cronologia">Ver causa y efecto ${icon('timeline')}</button>
@@ -39,7 +39,7 @@ export function renderHome(container, { part = 'all', showPartPrompt = false } =
         <button class="start-path" data-goto-route="cronologia">
           <span class="start-path__label">Ruta completa</span>
           <strong>Ver cómo encaja todo</strong>
-          <p>Historia → Universo → Facciones → Cronología → Conceptos → Paul.</p>
+          <p>Historia → Universo → Facciones → Personajes → Cronología → Conceptos → Paul.</p>
           <span class="start-path__action">Ver recorrido ${icon('arrow')}</span>
         </button>
         <button class="start-path" data-open-search>
@@ -49,7 +49,7 @@ export function renderHome(container, { part = 'all', showPartPrompt = false } =
           <span class="start-path__action">Abrir búsqueda ${icon('search')}</span>
         </button>
       </div>
-      <div class="start-tip" data-reveal><span>Consejo</span><p>Usa el selector <strong>Parte Uno / Parte Dos / Ambas</strong> arriba para controlar spoilers y enfocar la lectura.</p></div>
+      <div class="start-tip" data-reveal><span>Consejo</span><p>Usa el selector <strong>Parte Uno / Parte Dos / Ambas</strong> en la cabecera o el menú para controlar spoilers y enfocar la lectura.</p></div>
     </section>
 
     <section class="home-manifesto page-shell section-space">
@@ -80,8 +80,8 @@ export function renderHome(container, { part = 'all', showPartPrompt = false } =
       <div class="route-grid">
         ${routes.map((route, index) => `
           <button class="route-card route-card--${route.id}" data-goto-route="${route.id}" data-reveal>
-            <span class="route-card__index">${route.index}</span><span class="route-card__icon">${icon(['compass', 'network', 'timeline', 'book', 'plus', 'eye'][index])}</span>
-            <h3>${route.label}</h3><p>${route.title}</p><span class="route-card__action">Explorar ${icon('arrow')}</span>
+            <span class="route-card__index">${route.index}</span><span class="route-card__icon">${icon(['compass', 'network', 'network', 'timeline', 'book', 'plus', 'eye', 'check'][index])}</span>
+            <h3>${route.label}</h3><p>${route.title}</p><span class="route-card__action">${route.id === 'test' ? 'Hacer el test' : 'Explorar'} ${icon('arrow')}</span>
           </button>`).join('')}
       </div>
     </section>

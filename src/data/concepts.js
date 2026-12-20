@@ -157,7 +157,7 @@ export const concepts = [
       'Los trajes destiladores, los rituales y la disciplina Fremen existen porque perder agua puede significar morir.',
       'La escasez de agua explica por qué la confianza, el duelo y la comunidad funcionan de forma distinta en el desierto.'
     ],
-    importance: 'Ayuda a entender la vida Fremen más all? de la guerra y la profecía.',
+    importance: 'Ayuda a entender la vida Fremen más allá de la guerra y la profecía.',
     inFilm: 'Se ve en los trajes destiladores, las reglas del sietch y la forma en que los Fremen valoran cada gota.',
     related: ['stillsuits', 'ecology', 'fremen'],
     events: ['water-of-life', 'life-in-sietch', 'coriolis-storm'],

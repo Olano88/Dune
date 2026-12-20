@@ -8,6 +8,7 @@ export function icon(name, className = '') {
   const paths = {
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
     left: '<path d="m15 18-6-6 6-6"/>',
     right: '<path d="m9 18 6-6-6-6"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -41,6 +42,10 @@ export function entityButton(type, id, label, className = '') {
   return `<button type="button" class="entity-link ${className}" data-entity-type="${type}" data-entity-id="${id}">${label}${icon('arrow')}</button>`;
 }
 
+export function entityPartBadge(item) {
+  return partBadge(item.parts?.length > 1 ? 'both' : item.parts?.[0] || item.part);
+}
+
 export function sectionHeading(index, eyebrow, title, text = '') {
   return `<header class="section-heading" data-reveal>
     <div class="section-heading__index" aria-hidden="true">${index}</div>
@@ -66,7 +71,7 @@ export function renderSpoilerNotice(part = 'all', { compact = false, showPartPro
       : 'Contiene spoilers completos de Dune (2021) y Dune: Parte Dos (2024).';
   const prompt = showPartPrompt ? `
     <div class="spoiler-notice__prompt" data-part-prompt>
-      <p><strong>?Primera vez?</strong> Puedes empezar solo por Parte Uno y cambiar cuando quieras.</p>
+      <p><strong>¿Primera vez?</strong> Puedes empezar solo por Parte Uno y cambiar cuando quieras.</p>
       <div class="spoiler-notice__actions">
         <button type="button" class="button button--ghost button--small" data-part-select="part1" data-part-remember="1">Empezar por Parte Uno</button>
         <button type="button" class="button button--ghost button--small" data-part-select="all" data-part-remember="1">Ver ambas</button>
@@ -122,6 +127,7 @@ export function routeGuide(currentId) {
     { id: 'historia', label: 'Historia' },
     { id: 'universo', label: 'Universo' },
     { id: 'facciones', label: 'Facciones' },
+    { id: 'personajes', label: 'Personajes' },
     { id: 'cronologia', label: 'Cronología' },
     { id: 'conceptos', label: 'Conceptos' },
     { id: 'paul', label: 'Paul' },
@@ -130,7 +136,7 @@ export function routeGuide(currentId) {
     <span class="route-guide__label">Ruta recomendada</span>
     <ol class="route-guide__steps">${steps.map((step, index) => {
       const state = step.id === currentId ? 'is-current' : '';
-      return `<li class="${state}">${index > 0 ? '<span class="route-guide__sep" aria-hidden="true">?</span>' : ''}<a href="#/${step.id}" data-goto-route="${step.id}" ${step.id === currentId ? 'aria-current="step"' : ''}>${step.label}</a></li>`;
+      return `<li class="${state}">${index > 0 ? '<span class="route-guide__sep" aria-hidden="true">→</span>' : ''}<a href="#/${step.id}" data-goto-route="${step.id}" ${step.id === currentId ? 'aria-current="step"' : ''}>${step.label}</a></li>`;
     }).join('')}</ol>
   </nav>`;
 }

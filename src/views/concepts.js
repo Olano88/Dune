@@ -30,7 +30,7 @@ export function renderConcepts(container, { onSelect, part = 'all', showPartProm
 
     <section class="water-section section-space" id="conceptos-agua">
       ${sectionHeading('05.2', 'El agua', 'Por qué el desierto manda', 'Una idea simple: en Arrakis el agua define la vida, la cultura y la política.')}
-      <div class="water-system" data-reveal><div class="water-system__steps" role="tablist" aria-label="Niveles del agua">${waterSteps.map((step, index) => `<button class="${index === 0 ? 'is-active' : ''}" data-water-step="${index}" role="tab" aria-selected="${index === 0}"><span>${step.icon}</span><strong>${step.title}</strong></button>${index < waterSteps.length - 1 ? '<i aria-hidden="true">→</i>' : ''}`).join('')}</div><div class="water-system__detail" role="tabpanel" aria-live="polite"></div><div class="water-system__links">${entityButton('concept', 'stillsuits', 'Traje destilador')}${entityButton('concept', 'water', 'Agua y supervivencia')}${entityButton('concept', 'water-of-life', 'Agua de la Vida')}</div></div>
+      <div class="water-system" data-reveal><div class="water-system__steps" role="tablist" aria-label="Niveles del agua">${waterSteps.map((step, index) => `<button class="${index === 0 ? 'is-active' : ''}" data-water-step="${index}" role="tab" aria-selected="${index === 0}"><span>${step.icon}</span><strong>${step.title}</strong></button>${index < waterSteps.length - 1 ? '<i aria-hidden="true">→</i>' : ''}`).join('')}</div><div class="water-system__detail" role="tabpanel" aria-live="polite"></div><div class="water-system__links">${entityButton('concept', 'stillsuits', 'Traje destilador')}${entityButton('concept', 'water', 'Agua y supervivencia')}${part !== 'part1' ? entityButton('concept', 'water-of-life', 'Agua de la Vida') : ''}</div></div>
     </section>
 
     <section class="glossary-section section-space" id="conceptos-glosario">
@@ -46,8 +46,6 @@ export function renderConcepts(container, { onSelect, part = 'all', showPartProm
     detail.innerHTML = `<span>${step.icon}</span><div><h4>${step.title}</h4><p>${step.text}</p></div>`;
   }
   const handler = (event) => {
-    const indexLink = event.target.closest('[data-page-index-link]');
-    if (indexLink) { event.preventDefault(); container.querySelector(indexLink.getAttribute('href'))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
     const button = event.target.closest('[data-water-step]');
     if (button) selectWater(Number(button.dataset.waterStep));
   };

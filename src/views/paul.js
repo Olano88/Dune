@@ -4,15 +4,28 @@ import { entityButton, icon, sectionHeading, sourceBadge, renderSpoilerNotice, p
 export function renderPaul(container, { part = 'all', showPartPrompt = false }) {
   const stages = filterByPart(paulJourney, part);
   const visions = filterByPart(visionCases, part);
+  const identity = part === 'part1' ? [
+    ['Hogar', 'Caladan', 'El desierto de Arrakis'],
+    ['Identidad', 'Heredero Atreides', 'Superviviente de su casa'],
+    ['Relación con los Fremen', 'Busca una alianza', 'Se une al grupo de Stilgar'],
+    ['Poder', 'Entrenamiento', 'Visiones más intensas'],
+    ['Riesgo', 'Perder su casa', 'Cumplir el futuro que teme'],
+  ] : [
+    ['Hogar', part === 'part2' ? 'El desierto de Arrakis' : 'Caladan', 'Arrakeen'],
+    ['Identidad', part === 'part2' ? 'Superviviente Atreides' : 'Heredero Atreides', 'Muad’Dib y aspirante al trono'],
+    ['Relación con los Fremen', 'Aliado potencial', 'Miembro y líder'],
+    ['Poder', 'Entrenamiento y visiones', 'Autoridad religiosa y militar'],
+    ['Riesgo', 'Perder a los suyos', 'Desatar una guerra en su nombre'],
+  ];
   container.innerHTML = `<div class="paul-page">
-    <section class="paul-hero"><div class="paul-hero__image" role="img" aria-label="Paul Atreides frente al desierto"></div><div class="paul-hero__content page-shell"><p class="eyebrow">Archivo 06 · Paul Atreides</p><h1>No quiere el futuro<br><em>que ve venir.</em></h1><p>Paul pasa de heredero a líder mesiánico. La pregunta no es solo qué puede hacer, sino qué precio paga al hacerlo.</p><div class="intro-meta">${sourceBadge('film')}${sourceBadge('interpretation')}<span>${stages.length} etapas</span></div>${renderSpoilerNotice(part, { showPartPrompt })}<button class="button button--primary" data-scroll-paul="journey">Ver su recorrido ${icon('arrow')}</button></div><span class="paul-hero__caption">REPRESENTACIÓN ARTÍSTICA ORIGINAL</span></section>
+    <section class="paul-hero"><div class="paul-hero__image" role="img" aria-label="Paul Atreides frente al desierto"></div><div class="paul-hero__content page-shell"><p class="eyebrow">Archivo 06 · Paul Atreides</p><h1>No quiere el futuro<br><em>que ve venir.</em></h1><p>${part === 'part1' ? 'Paul pierde su hogar y tiene que aprender a sobrevivir en Arrakis mientras intenta entender sus visiones.' : 'Paul pasa de heredero a líder mesiánico. La pregunta no es solo qué puede hacer, sino qué precio paga al hacerlo.'}</p><div class="intro-meta">${sourceBadge('film')}${sourceBadge('interpretation')}<span>${stages.length} etapas</span></div>${renderSpoilerNotice(part, { showPartPrompt })}<button class="button button--primary" data-scroll-paul="journey">Ver su recorrido ${icon('arrow')}</button></div><span class="paul-hero__caption">REPRESENTACIÓN ARTÍSTICA ORIGINAL</span></section>
 
     <div class="page-shell">
       ${routeGuide('paul')}
       ${pageSummary('Cómo leer a Paul:', [
         'Sigue las etapas en orden: cada una muestra una pérdida y una decisión.',
         'Las visiones no son un mapa perfecto: a veces fallan o se interpretan mal.',
-        'Parte Dos muestra el salto de superviviente a poder político/religioso.'
+        part === 'part1' ? 'Sigue cómo la caída de los Atreides cambia sus decisiones.' : 'Parte Dos muestra cómo pasa de superviviente a líder político y religioso.'
       ])}
       ${pageIndex([['#paul-journey-section','Recorrido'],['#paul-visions','Visiones'],['#paul-identity','Antes y después'],['#paul-paradox','La paradoja']])}
 
@@ -31,13 +44,7 @@ export function renderPaul(container, { part = 'all', showPartPrompt = false }) 
 
       <section class="identity-section section-space" id="paul-identity">
         ${sectionHeading('06.3', 'Antes y después', 'Cambios visibles', 'Un resumen rápido para no perderse en los detalles.')}
-        <div class="identity-table" data-reveal><div class="identity-table__head"><span></span><strong>Al inicio</strong><strong>Al final</strong></div>${[
-          ['Hogar', 'Caladan', 'Desierto / Arrakis'],
-          ['Identidad', 'Heredero Atreides', 'Muad’Dib y líder político'],
-          ['Relación con los Fremen', 'Aliado potencial', 'Miembro y líder'],
-          ['Poder', 'Entrenamiento', 'Autoridad religiosa y militar'],
-          ['Riesgo', 'Perder su casa', 'Desatar una guerra en su nombre'],
-        ].map(([label, before, after]) => `<div class="identity-table__row"><span>${label}</span><p>${before}</p><p>${after}</p></div>`).join('')}</div>
+      <div class="identity-table" data-reveal><div class="identity-table__head"><span></span><strong>Al inicio</strong><strong>Al final</strong></div>${identity.map(([label, before, after]) => `<div class="identity-table__row"><span>${label}</span><p>${before}</p><p>${after}</p></div>`).join('')}</div>
       </section>
 
       <section class="destiny-section section-space" id="paul-paradox">
@@ -91,8 +98,6 @@ export function renderPaul(container, { part = 'all', showPartPrompt = false }) 
     }
     const scroll = event.target.closest('[data-scroll-paul]');
     if (scroll) container.querySelector('#paul-journey-section').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    const indexLink = event.target.closest('[data-page-index-link]');
-    if (indexLink) { event.preventDefault(); container.querySelector(indexLink.getAttribute('href'))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   };
   const keyHandler = (event) => {
     if (!event.target.closest('[data-paul-stage]') || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;

@@ -9,8 +9,8 @@ export function parseRoute() {
   const params = new URLSearchParams(queryString);
   const entity = params.get('entidad');
   const [type, id] = entity?.includes(':') ? entity.split(':') : [];
-  const part = normalizePart(params.get('parte') || undefined);
-  return { section, part, entity: type && id ? { type, id } : null };
+  const part = params.has('parte') ? normalizePart(params.get('parte')) : getStoredPart();
+  return { section, part, anchor: params.get('ancla'), entity: type && id ? { type, id } : null };
 }
 
 export function routeHash(section, entity = null, extra = {}) {

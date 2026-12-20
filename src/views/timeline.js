@@ -62,8 +62,6 @@ export function renderTimeline(container, { onSelect, part = 'all', showPartProm
   const scroll = container.querySelector('.timeline-scroll');
   const stageButtons = [...container.querySelectorAll('[data-stage]')];
   const clickHandler = (event) => {
-    const indexLink = event.target.closest('[data-page-index-link]');
-    if (indexLink) { event.preventDefault(); container.querySelector(indexLink.getAttribute('href'))?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
     const button = event.target.closest('[data-stage]');
     if (!button) return;
     const stage = button.dataset.stage;

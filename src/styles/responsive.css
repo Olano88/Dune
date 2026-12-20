@@ -1,5 +1,10 @@
+@media (min-width: 1101px) and (max-width: 1400px) {
+  .site-header__inner { gap: 14px; }
+  .main-nav a { padding-inline: 8px; font-size: 9px; }
+  .brand__descriptor, .brand__division { display: none; }
+}
+
 @media (max-width: 1250px) {
-  .main-nav a { padding-inline: 10px; font-size: 9px; }
   .brand__descriptor { display: none; }
   .brand__division { display: none; }
   .character-grid, .concept-grid { grid-template-columns: repeat(3, 1fr); }
@@ -15,6 +20,10 @@
   body.menu-open .site-header { backdrop-filter: none; }
   .main-nav { position: fixed; inset: var(--header-height) 0 auto auto; width: min(410px, 100%); height: calc(100vh - var(--header-height)); height: calc(100dvh - var(--header-height)); display: none; flex-direction: column; align-items: stretch; padding: 30px; border-left: 1px solid var(--line); background: rgba(15,16,15,.98); box-shadow: var(--shadow-lg); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .main-nav.is-open { display: flex; animation: panel-enter .35s var(--ease); }
+  .menu-part-switch { display: grid; gap: 6px; padding: 0 0 12px; }
+  .menu-part-switch p { color: var(--sand-3); font-size: 13px; }
+  .menu-part-switch .part-switch { display: flex; }
+  .menu-part-switch .part-switch__button { flex: 1; justify-content: center; min-height: 44px; }
   .main-nav a { min-height: 62px; gap: 15px; padding: 12px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 24px; }
   .main-nav a span { font-family: var(--font-body); font-size: 8px; }
   .main-nav a::after { inset: auto 12px 0; }
@@ -493,4 +502,22 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .term-tip__bubble, .part-switch__button, .page-index-fab { transition: none !important; }
+}
+
+@media (max-width: 1250px) {
+  .character-grid--portraits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .character-grid--portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .character-group__header { flex-direction: column; align-items: flex-start; }
+  .character-group__description { text-align: left; max-width: none; }
+}
+@media (max-width: 640px) {
+  .character-grid--portraits { grid-template-columns: 1fr; }
+  .person-card__button { grid-template: auto / minmax(72px, 27%) minmax(0, 1fr); align-items: start; }
+  .person-card__media { margin: 12px 0 12px 12px; }
+  .person-card__body { padding: 12px; }
+  .character-results-bar { flex-direction: column; align-items: flex-start; }
+  .library-select { width: 100%; min-width: 0; }
+  .detail-portrait { margin: -2px -2px 18px; }
 }

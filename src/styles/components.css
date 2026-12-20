@@ -130,6 +130,30 @@ dialog::backdrop { background: rgba(4,5,5,.78); backdrop-filter: blur(7px); }
 .filter-chips button { padding: 8px 12px; border: 1px solid var(--line); color: var(--sand-4); font-size: 8px; text-transform: uppercase; letter-spacing: .06em; }
 .filter-chips button.is-active { border-color: var(--gold-dark); color: var(--gold-light); background: rgba(196,154,96,.07); }
 .character-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.character-groups { display: grid; gap: 32px; }
+.character-group__header { display: flex; align-items: end; justify-content: space-between; gap: 10px 24px; margin-bottom: 14px; }
+.character-group__title { display: flex; align-items: center; gap: 12px; }
+.character-group__title h3 { font-size: clamp(29px, 4vw, 40px); }
+.character-group__mark { display: grid; place-items: center; min-width: 44px; height: 44px; border: 1px solid var(--line); color: var(--group-color); }
+.character-group__description { max-width: 42ch; color: var(--sand-3); font-size: 13px; }
+.character-results-bar { display: flex; justify-content: space-between; gap: 4px 16px; margin: 16px 0; font-size: 13px; }
+.library-select { display: grid; gap: 4px; }
+.person-card { min-width: 0; border: 1px solid var(--line-strong); background: var(--ink-2); }
+.person-card__button { display: grid; width: 100%; height: 100%; grid-template-rows: auto 1fr; text-align: left; }
+.person-card__button:hover { background: var(--ink-3); }
+.person-card__media { display: grid; align-self: start; overflow: hidden; aspect-ratio: 2 / 3; background: var(--ink-3); }
+.person-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.person-card__fallback { display: grid; place-items: center; color: var(--faction-color); font-family: var(--font-display); font-size: 28px; }
+.person-card__body { display: grid; align-content: start; justify-items: start; gap: 6px; padding: 16px; }
+.person-card__name { color: var(--sand-1); font: 600 clamp(23px, 3.8vw, 30px)/1.08 var(--font-display); }
+.person-card__role { color: var(--gold-light); font-size: 13px; }
+.person-card__meta, .person-card__summary, .person-card__links { color: var(--sand-3); font-size: 13px; line-height: 1.55; }
+.person-card__open { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-light); font-size: 12px; }
+.person-card__open .icon { width: 14px; }
+.detail-portrait { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: 12px; margin: 16px 0; }
+.detail-portrait__image { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.detail-portrait__meta { display: grid; gap: 2px; color: var(--sand-3); font-size: 13px; }
+.detail-portrait__meta strong { color: var(--sand-1); }
 .character-card { min-height: 465px; border: 1px solid var(--line); background: var(--ink-2); transition: border-color .25s, transform .3s var(--ease); }
 .character-card:hover { border-color: var(--gold-dark); transform: translateY(-4px); }
 .character-card__button { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; text-align: left; }
@@ -453,6 +477,7 @@ dialog::backdrop { background: rgba(4,5,5,.78); backdrop-filter: blur(7px); }
 /* Page index fab / sheet (mobile) */
 .page-index-fab { display:none; position:fixed; right:16px; bottom:18px; z-index:90; align-items:center; gap:10px; min-height:46px; padding:10px 16px; border:1px solid var(--gold-dark); background: rgba(12,13,12,.94); color: var(--gold-light); font-size:9px; letter-spacing:.08em; text-transform:uppercase; box-shadow: var(--shadow); backdrop-filter: blur(10px); }
 .page-index-fab .icon { width:16px; height:16px; }
+main section[id] { scroll-margin-top: calc(var(--header-height) + 18px); }
 .page-index-sheet { position:fixed; inset:0; z-index:120; display:grid; align-items:end; background: rgba(8,9,8,.45); }
 .page-index-sheet[hidden] { display:none !important; }
 .page-index-sheet__inner { background: #111210; border-top:1px solid var(--line-strong); padding:18px 20px calc(20px + env(safe-area-inset-bottom)); max-height: 70vh; overflow:auto; }

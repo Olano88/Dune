@@ -19,7 +19,7 @@ export const chapterMap = byId(chapters);
 export const locationMap = byId(locations);
 
 export const entityTypes = {
-  character: { label: 'Personaje', section: 'facciones', map: characterMap },
+  character: { label: 'Personaje', section: 'personajes', map: characterMap },
   faction: { label: 'Facción', section: 'facciones', map: factionMap },
   event: { label: 'Acontecimiento', section: 'cronologia', map: eventMap },
   concept: { label: 'Concepto', section: 'conceptos', map: conceptMap },
@@ -64,13 +64,72 @@ export function filterByPart(items, part = 'all') {
 }
 
 export const searchItems = [
-  ...characters.map((item) => ({ ...item, type: 'character', title: item.name, text: `${item.role} ${item.summary} ${item.motivation}` })),
+  ...characters.map((item) => ({ ...item, type: 'character', title: item.name, text: `${item.role} ${item.actor || ''} ${item.summary} ${item.motivation}` })),
   ...factions.map((item) => ({ ...item, type: 'faction', title: item.name, text: `${item.summary} ${item.goals.join(' ')}` })),
   ...events.map((item) => ({ ...item, type: 'event', title: item.title, text: `${item.kicker} ${item.summary} ${item.why}` })),
   ...concepts.map((item) => ({ ...item, type: 'concept', title: item.title, text: `${item.subtitle} ${item.summary} ${item.explanation.join(' ')}` })),
   ...chapters.map((item) => ({ ...item, type: 'chapter', title: item.title, summary: item.intro, text: `${item.subtitle} ${item.intro} ${item.paragraphs.join(' ')}` })),
   ...locations.map((item) => ({ ...item, type: 'location', title: item.name, text: `${item.summary} ${item.detail}` })),
 ];
+
+export const characterGroupModes = [
+  { id: 'faction', label: 'Por facción' },
+  { id: 'family', label: 'Por linaje y vínculos' },
+  { id: 'narrative', label: 'Por rol narrativo' },
+];
+
+function hasRelation(a, b, types) {
+  return relationships.some((relation) => types.includes(relation.type) && ((relation.source === a && relation.target === b) || (relation.source === b && relation.target === a)));
+}
+
+export function groupCharacters(charactersList, mode = 'faction') {
+  if (mode === 'family') {
+    const groups = [
+      { id: 'atreides-line', title: 'Linaje Atreides', description: 'La familia y el círculo más cercano de Paul.', ids: ['paul', 'jessica', 'leto'] },
+      { id: 'harkonnen-line', title: 'Linaje Harkonnen', description: 'La cadena de poder del Barón y sus herederos.', ids: ['baron', 'rabban', 'feyd', 'piter'] },
+      { id: 'corrino-bg', title: 'Imperio y Bene Gesserit', description: 'Poder político, ritual y control de linajes.', ids: ['shaddam', 'irulan', 'mohiam', 'margot'] },
+      { id: 'fremen-bonds', title: 'Vínculos Fremen', description: 'Relaciones forjadas en la supervivencia del desierto.', ids: ['chani', 'stilgar', 'kynes', 'jamis', 'mapes'] },
+      { id: 'atreides-loyalists', title: 'Leales a los Atreides', description: 'Aliados, maestros y protectores de la Casa.', ids: ['duncan', 'gurney', 'thufir', 'yueh'] },
+    ];
+    return groups.map((group) => ({ ...group, items: group.ids.map((id) => charactersList.find((item) => item.id === id)).filter(Boolean) })).filter((group) => group.items.length);
+  }
+  if (mode === 'narrative') {
+    const groups = [
+      { id: 'protagonists', title: 'Elegidos y herederos', description: 'Quienes cargan con la profecía, la sucesión o el destino político.', match: (item) => ['paul', 'feyd', 'irulan'].includes(item.id) },
+      { id: 'mentors', title: 'Mentores y guías', description: 'Forman, protegen o encauzan a otros personajes.', match: (item) => ['jessica', 'leto', 'duncan', 'gurney', 'thufir', 'stilgar', 'kynes', 'mohiam', 'margot'].includes(item.id) },
+      { id: 'antagonists', title: 'Amenazas y opresores', description: 'Personajes que ejercen violencia, presión o persecución.', match: (item) => ['baron', 'rabban', 'piter', 'shaddam'].includes(item.id) },
+      { id: 'catalysts', title: 'Catalizadores', description: 'Sus decisiones o encuentros cambian el rumbo de la historia.', match: (item) => ['yueh', 'jamis', 'mapes', 'chani'].includes(item.id) },
+    ];
+    const used = new Set();
+    const result = groups.map((group) => {
+      const items = charactersList.filter((item) => group.match(item) && !used.has(item.id));
+      items.forEach((item) => used.add(item.id));
+      return { ...group, items };
+    }).filter((group) => group.items.length);
+    const rest = charactersList.filter((item) => !used.has(item.id));
+    if (rest.length) result.push({ id: 'others', title: 'Otros vínculos', description: 'Personajes con conexiones relevantes.', items: rest });
+    return result;
+  }
+  // faction
+  return factions.map((faction) => ({
+    id: faction.id,
+    title: faction.name,
+    color: faction.color,
+    description: faction.tagline,
+    items: charactersList.filter((item) => item.factions.includes(faction.id)),
+  })).filter((group) => group.items.length);
+}
+
+export function characterRelations(characterId) {
+  return relationships
+    .filter((relation) => relation.source === characterId || relation.target === characterId)
+    .map((relation) => {
+      const otherId = relation.source === characterId ? relation.target : relation.source;
+      const other = characterMap.get(otherId);
+      return other ? { ...relation, other } : null;
+    })
+    .filter(Boolean);
+}
 
 export function searchEntities(query, limit = 12, part = 'all') {
   const normalize = (value) => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');

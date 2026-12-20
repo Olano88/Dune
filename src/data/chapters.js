@@ -131,7 +131,7 @@ export const chapters = [
     part: 'part2', number: 'IX', title: "Muad'Dib entre los Fremen", subtitle: 'El desierto se convierte en hogar', image: '/Dune/images/arrakis-hero.svg', events: ['spice-harvest-ambush', 'life-in-sietch'], concepts: ['fremen', 'spice', 'water'],
     intro: 'La supervivencia deja de ser suficiente: Paul empieza a vivir como Fremen y a luchar junto a ellos.',
     paragraphs: [
-      'En Parte Dos, Paul y Jessica ya no son fugitivos aislados. Se integran en Sietch Tabr y aprenden la vida diaria del desierto: conservar agua, moverse por la arena y confiar en la comunidad. Chani deja de ser solo una visi?n y se convierte en una persona concreta que entrena a Paul y comparte con ?l la guerra contra los Harkonnen.',
+      'En Parte Dos, Paul y Jessica se integran en Sietch Tabr y aprenden la vida diaria del desierto: conservar agua, moverse por la arena y confiar en la comunidad. Chani entrena a Paul y combate a su lado contra los Harkonnen.',
       'Las emboscadas a las cosechadoras de especia muestran el cambio. Paul combate junto a Stilgar y Chani, usa el terreno a su favor y gana reputación bajo el nombre de Muad\'Dib. Para los Harkonnen es una amenaza; para algunos Fremen, una señal. Pero la leyenda crece más rápido que la voluntad de Paul de controlarla.'
     ],
     flow: [
@@ -142,30 +142,32 @@ export const chapters = [
   },
   {
     id: 'profecia-y-poder',
-    part: 'part2', number: 'X', title: 'La profec?a se vuelve poder', subtitle: 'Fe, pol?tica y una elecci?n peligrosa', image: '/Dune/images/paul-journey.svg', events: ['water-of-life', 'south-awakening', 'feyd-introduction'], concepts: ['water-of-life', 'lisan-al-gaib', 'bene-gesserit', 'visions'],
+    part: 'part2', number: 'X', title: 'La profecía se vuelve poder', subtitle: 'Fe, política y una elección peligrosa', image: '/Dune/images/paul-journey.svg', events: ['water-of-life', 'south-awakening', 'feyd-introduction'], concepts: ['water-of-life', 'lisan-al-gaib', 'bene-gesserit', 'visions'],
     intro: 'Paul teme la guerra santa, pero el camino al poder pasa por aceptar la fe que lo rodea.',
     paragraphs: [
-      'Jessica bebe el Agua de la Vida y se convierte en Reverenda Madre. El ritual la une al pasado de las mujeres Fremen y tambi?n refuerza la narrativa mesi?nica alrededor de su hijo. Es una victoria espiritual con consecuencias pol?ticas: la fe puede movilizar ej?rcitos.',
-      'Mientras tanto, en Giedi Prime emerge Feyd-Rautha como nuevo heredero Harkonnen, un enemigo dise?ado para el choque final. Paul viaja al sur, bebe el Agua de la Vida y su visi?n se ampl?a. Entonces toma una decisi?n clave: usar la profec?a como arma, aunque eso acerque el futuro violento que hab?a temido.'
+      'Jessica bebe el Agua de la Vida y se convierte en Reverenda Madre. El ritual la une al pasado de las mujeres Fremen y también refuerza la narrativa mesiánica alrededor de su hijo. Es una victoria espiritual con consecuencias políticas: la fe puede movilizar ejércitos.',
+      'Mientras tanto, en Giedi Prime emerge Feyd-Rautha como nuevo heredero Harkonnen, un enemigo diseñado para el choque final. Paul viaja al sur, bebe el Agua de la Vida y su visión se amplía. Entonces toma una decisión clave: usar la profecía como arma, aunque eso acerque el futuro violento que había temido.'
     ],
     flow: [
       { event: 'water-of-life', title: 'Ritual', text: 'Jessica cruza el umbral.' },
       { event: 'feyd-introduction', title: 'Nuevo enemigo', text: 'Feyd-Rautha aparece.' },
-      { event: 'south-awakening', title: 'Despertar', text: 'Paul acepta el poder de la profec?a.' },
+      { event: 'south-awakening', title: 'Despertar', text: 'Paul acepta el poder de la profecía.' },
     ],
   },
   {
     id: 'caida-del-imperio',
-    part: 'part2', number: 'XI', title: 'La ca?da del Imperio en Arrakis', subtitle: 'Venganza, trono y guerra abierta', image: '/Dune/images/sandworm.svg', events: ['attack-on-arrakeen', 'final-duel'], concepts: ['sandworms', 'spice', 'lisan-al-gaib'],
+    part: 'part2', number: 'XI', title: 'La caída del Imperio en Arrakis', subtitle: 'Venganza, trono y guerra abierta', image: '/Dune/images/sandworm.svg', events: ['atreides-arsenal', 'attack-on-arrakeen', 'spice-ultimatum', 'final-duel', 'chani-leaves'], concepts: ['sandworms', 'spice', 'lisan-al-gaib'],
     intro: 'La guerra deja de ser oculta. Paul lleva a los Fremen a Arrakeen y enfrenta al Emperador.',
     paragraphs: [
-      'La ofensiva final combina poder Fremen y s?mbolo pol?tico. Paul monta gusanos, rompe las defensas y lleva la lucha al coraz?n de Arrakeen. La ca?da de los Harkonnen no es solo venganza por la Casa Atreides: es el colapso del orden que permiti? la traici?n original.',
-      'En el duelo contra Feyd-Rautha, Paul gana el derecho a imponer su voluntad. Luego obliga al Emperador Shaddam IV a ceder. El triunfo, sin embargo, es amargo: para ganar el trono acepta una l?gica imperial y desata fuerzas que ya no controla del todo. Chani ve el coste humano de esa victoria, y la historia queda abierta hacia una guerra mayor.'
+      'Gurney conduce a Paul al escondite donde Leto guardó el arsenal Atreides. Durante la ofensiva, Paul abre una brecha en las defensas de Arrakeen y los fremen avanzan a lomos de gusanos. Antes del duelo, Paul advierte a las Grandes Casas que destruirá los campos de especia si atacan.',
+      'Paul anuncia su intención de casarse con Irulan, derrota a Feyd-Rautha y obliga a Shaddam IV a ceder. Las Grandes Casas rechazan su ascenso y Paul envía a los fremen a combatirlas. Chani deja la corte y llama a un gusano en las dunas. La película cierra con su rostro mientras espera.'
     ],
     flow: [
-      { event: 'attack-on-arrakeen', title: 'Asalto', text: 'Arrakeen cae ante los Fremen.' },
+      { event: 'atreides-arsenal', title: 'El arsenal', text: 'Gurney revela dónde lo escondió Leto.' },
+      { event: 'attack-on-arrakeen', title: 'Asalto', text: 'Arrakeen cae ante los fremen.' },
+      { event: 'spice-ultimatum', title: 'Ultimátum', text: 'Paul amenaza los campos de especia.' },
       { event: 'final-duel', title: 'Duelo', text: 'Paul vence a Feyd-Rautha.' },
-      { event: 'final-duel', title: 'Trono', text: 'El Imperio se arrodilla.' },
+      { event: 'chani-leaves', title: 'Partida', text: 'Chani regresa sola al desierto.' },
     ],
   },
 

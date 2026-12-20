@@ -19,10 +19,12 @@ export const sections = [
   { id: 'inicio', label: 'Inicio', index: '00', title: 'Explorador visual' },
   { id: 'universo', label: 'Universo', index: '01', title: 'El tablero imperial' },
   { id: 'facciones', label: 'Facciones', index: '02', title: 'Lealtades y ambiciones' },
-  { id: 'cronologia', label: 'Cronología', index: '03', title: 'Causa y consecuencia' },
-  { id: 'historia', label: 'Historia', index: '04', title: 'La caída y el desierto' },
-  { id: 'conceptos', label: 'Conceptos', index: '05', title: 'Claves del universo' },
-  { id: 'paul', label: 'Paul Atreides', index: '06', title: 'El precio del destino' },
+  { id: 'personajes', label: 'Personajes', index: '03', title: 'Rostros del conflicto' },
+  { id: 'cronologia', label: 'Cronología', index: '04', title: 'Causa y consecuencia' },
+  { id: 'historia', label: 'Historia', index: '05', title: 'La caída y el desierto' },
+  { id: 'conceptos', label: 'Conceptos', index: '06', title: 'Claves del universo' },
+  { id: 'paul', label: 'Paul Atreides', index: '07', title: 'El precio del destino' },
+  { id: 'test', label: 'Test', index: '08', title: 'Pon a prueba lo que entendiste' },
 ];
 
 export const stages = [
